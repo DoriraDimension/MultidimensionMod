@@ -33,7 +33,7 @@ namespace MultidimensionMod.Items.Vanity.Masks
 
         public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("MultidimensionMod/Items/Materials/FungusMask_Glow").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("MultidimensionMod/Items/Vanity/Masks/FungusMask_Glow").Value;
             spriteBatch.Draw
             (
                 texture,
@@ -60,7 +60,7 @@ namespace MultidimensionMod.Items.Vanity.Masks
 
         protected override void Draw(ref PlayerDrawSet drawInfo)
         {
-            Texture2D texture = Request<Texture2D>("MultidimensionMod/Items/Vanity/FungusMask_HeadGlow").Value;
+            Texture2D texture = Request<Texture2D>("MultidimensionMod/Items/Vanity/Masks/FungusMask_HeadGlow").Value;
 
             Vector2 pos = new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X) + ((drawInfo.drawPlayer.width - drawInfo.drawPlayer.bodyFrame.Width) / 2), (int)(drawInfo.Position.Y - Main.screenPosition.Y) + drawInfo.drawPlayer.height - drawInfo.drawPlayer.bodyFrame.Height + 4) + drawInfo.drawPlayer.headPosition + drawInfo.rotationOrigin;
             DrawData drawData = new DrawData(texture, pos, drawInfo.drawPlayer.bodyFrame, Color.White, drawInfo.drawPlayer.headRotation, drawInfo.rotationOrigin, 1f, drawInfo.playerEffect, 0)

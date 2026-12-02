@@ -100,7 +100,7 @@ namespace MultidimensionMod.Items.Weapons.Summon.Sentries
 
         public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("MultidimensionMod/Items/Weapons/Summon/EntwinedTalisman_Glow").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("MultidimensionMod/Items/Weapons/Summon/Sentries/EntwinedTalisman_Glow").Value;
             spriteBatch.Draw
             (
                 texture,

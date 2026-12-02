@@ -37,8 +37,8 @@ namespace MultidimensionMod.Tiles.Furniture
 		public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
 		{
 			Tile tile = Main.tile[i, j];
-			Texture2D texture = ModContent.Request<Texture2D>("MultidimensionMod/Tiles/OceanicGlowtree").Value;
-			Texture2D GlowTexture = ModContent.Request<Texture2D>("MultidimensionMod/Tiles/OceanicGlowtree_Glow").Value;
+			Texture2D texture = ModContent.Request<Texture2D>("MultidimensionMod/Tiles/Furniture/OceanicGlowtree").Value;
+			Texture2D GlowTexture = ModContent.Request<Texture2D>("MultidimensionMod/Tiles/Furniture/OceanicGlowtree_Glow").Value;
 
 			Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
 

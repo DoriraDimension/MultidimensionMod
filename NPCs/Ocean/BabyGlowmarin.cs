@@ -184,7 +184,7 @@ namespace MultidimensionMod.NPCs.Ocean
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D fish = ModContent.Request<Texture2D>(NPC.ModNPC.Texture).Value;
-            Texture2D glow = ModContent.Request<Texture2D>("MultidimensionMod/NPCs/Critters/BabyGlowmarin_Glow").Value;
+            Texture2D glow = ModContent.Request<Texture2D>("MultidimensionMod/NPCs/Ocean/BabyGlowmarin_Glow").Value;
             SpriteEffects effects = NPC.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             spriteBatch.Draw(fish, NPC.Center + new Vector2(0f, -5f) - screenPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, effects, 0);
             spriteBatch.Draw(glow, NPC.Center + new Vector2(0f, -5f) - screenPos, NPC.frame, Color.White, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, effects, 0);
