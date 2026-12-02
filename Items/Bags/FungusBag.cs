@@ -13,6 +13,8 @@ using Terraria.GameContent.Creative;
 using System;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
+using MultidimensionMod.Items.Weapons.Summon.Sentries;
+using MultidimensionMod.Items.Vanity.Masks;
 
 namespace MultidimensionMod.Items.Bags
 {

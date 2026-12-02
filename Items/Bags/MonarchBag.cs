@@ -11,6 +11,7 @@ using Terraria.ModLoader;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.Creative;
 using System;
+using MultidimensionMod.Items.Vanity.Masks;
 
 namespace MultidimensionMod.Items.Bags
 {

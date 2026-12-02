@@ -31,6 +31,7 @@ using MultidimensionMod.NPCs.Bosses.FeudalFungus;
 using Terraria.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.Chat;
+using MultidimensionMod.Items.Vanity.Masks;
 
 namespace MultidimensionMod.NPCs.Bosses.MushroomMonarch
 {

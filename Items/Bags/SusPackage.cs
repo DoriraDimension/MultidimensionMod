@@ -16,6 +16,7 @@ using MultidimensionMod.NPCs.MushBiomes;
 using Terraria.DataStructures;
 using MultidimensionMod.NPCs.Corruption;
 using MultidimensionMod.Items.Pets;
+using MultidimensionMod.Items.Tools.Misc;
 
 namespace MultidimensionMod.Items.Bags
 {

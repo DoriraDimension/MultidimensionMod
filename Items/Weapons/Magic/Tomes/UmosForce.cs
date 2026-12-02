@@ -13,6 +13,7 @@ using System;
 using MultidimensionMod.NPCs.Bosses.FeudalFungus;
 using Terraria.Audio;
 using Microsoft.Xna.Framework.Graphics;
+using MultidimensionMod.Tiles.Furniture.Stations;
 
 namespace MultidimensionMod.Items.Weapons.Magic.Tomes
 {

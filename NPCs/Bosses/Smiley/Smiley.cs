@@ -25,6 +25,8 @@ using MonoMod.Core.Platforms;
 using MultidimensionMod.UI;
 using Terraria.Localization;
 using MultidimensionMod.Items.Weapons.Magic.Tomes;
+using MultidimensionMod.Items.Weapons.Summon.Minions;
+using MultidimensionMod.Items.Vanity.Masks;
 
 //if you see base.velocity.Y += -7f that means theres a jump
 

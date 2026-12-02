@@ -2,6 +2,7 @@
 using MultidimensionMod.Items.Materials;
 using MultidimensionMod.Projectiles.Melee.Flails;
 using MultidimensionMod.Tiles;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;

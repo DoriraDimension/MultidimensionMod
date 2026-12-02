@@ -7,6 +7,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.Bestiary;
+using MultidimensionMod.Items.Weapons.Summon.Minions;
 
 namespace MultidimensionMod.NPCs.Desert
 {
@@ -31,7 +32,7 @@ namespace MultidimensionMod.NPCs.Desert
 			NPC.DeathSound = SoundID.NPCDeath6;
 			NPC.value = Item.buyPrice(0, 0, 0, 80);
 			NPC.knockBackResist = 0.3f;
-			NPC.aiStyle = 44;
+			NPC.aiStyle = NPCAIStyleID.FlyingFish;
 			AIType = NPCID.FlyingSnake;
 			AnimationType = NPCID.Bird;
 			Banner = NPC.type;

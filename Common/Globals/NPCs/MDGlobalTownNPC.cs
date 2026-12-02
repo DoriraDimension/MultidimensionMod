@@ -15,6 +15,7 @@ using Terraria.ModLoader.IO;
 using MultidimensionMod.Common.Systems;
 using MultidimensionMod.Items;
 using MutidimensionMod.Common;
+using MultidimensionMod.Items.Tools.Misc;
 //using MultidimensionMod.Items.Placeables.Biomes.Mire;
 
 namespace MultidimensionMod

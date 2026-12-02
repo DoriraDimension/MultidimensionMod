@@ -1,6 +1,7 @@
 ﻿using MultidimensionMod.Items.Materials;
 using MultidimensionMod.Tiles;
 using MultidimensionMod.Tiles.Furniture;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using Terraria;
 using Terraria.Graphics.Effects;
 using Terraria.ID;

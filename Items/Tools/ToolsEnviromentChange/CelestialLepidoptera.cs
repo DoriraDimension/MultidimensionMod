@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 using Terraria.GameContent.Creative;
 using System.Collections.Generic;
 using Terraria.Localization;
+using MultidimensionMod.Tiles.Furniture.Stations;
 
 namespace MultidimensionMod.Items.Tools.ToolsEnviromentChange
 {

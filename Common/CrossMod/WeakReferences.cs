@@ -12,6 +12,7 @@ using MultidimensionMod.Items.Placeables.Relics;
 using MultidimensionMod.Items.Placeables.Trophies;
 using MultidimensionMod.Items.Summons;
 using MultidimensionMod.Items.Vanity;
+using MultidimensionMod.Items.Vanity.Masks;
 using MultidimensionMod.NPCs.Bosses.FeudalFungus;
 using MultidimensionMod.NPCs.Bosses.MushroomMonarch;
 using MultidimensionMod.NPCs.Bosses.Smiley;

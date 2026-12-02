@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using MultidimensionMod.Items.Materials;
 using MultidimensionMod.Projectiles.Melee.Swords;
 using MultidimensionMod.Tiles;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;

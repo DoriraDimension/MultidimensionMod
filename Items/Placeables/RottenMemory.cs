@@ -4,6 +4,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.GameContent.Creative;
 using System;
+using MultidimensionMod.Tiles.Furniture;
 
 namespace MultidimensionMod.Items.Placeables
 {

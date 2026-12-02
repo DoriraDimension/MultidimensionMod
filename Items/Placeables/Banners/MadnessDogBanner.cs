@@ -1,4 +1,4 @@
-﻿using MultidimensionMod.Tiles;
+﻿using MultidimensionMod.Tiles.Furniture;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.GameContent.Creative;

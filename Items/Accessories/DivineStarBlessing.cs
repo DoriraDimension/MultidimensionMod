@@ -9,6 +9,7 @@ using Microsoft.Xna.Framework;
 using Terraria.Localization;
 using MultidimensionMod.Common.Players;
 using Microsoft.Xna.Framework.Graphics;
+using MultidimensionMod.Tiles.Furniture.Stations;
 
 namespace MultidimensionMod.Items.Accessories
 {

@@ -33,6 +33,8 @@ using MultidimensionMod.Items.Weapons.Ranged.Bows;
 using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 using Terraria.Graphics.CameraModifiers;
 using MultidimensionMod.Biomes;
+using MultidimensionMod.Items.Weapons.Summon.Sentries;
+using MultidimensionMod.Items.Vanity.Masks;
 
 namespace MultidimensionMod.NPCs.Bosses.FeudalFungus
 {

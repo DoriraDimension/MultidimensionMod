@@ -24,6 +24,7 @@ using MultidimensionMod.Common.Players;
 using MultidimensionMod.Common.Globals.NPCs;
 using MultidimensionMod.Items.Placeables.Plushies;
 using MultidimensionMod.Items;
+using MultidimensionMod.Items.Tools.Misc;
 
 namespace MultidimensionMod.NPCs.TownNPCs
 {

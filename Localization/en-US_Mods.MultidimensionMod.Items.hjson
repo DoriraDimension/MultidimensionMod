@@ -5041,7 +5041,7 @@ GlowingAmphibianBoots: {
 HoneyMushroom: {
 	DisplayName: Honey Mushroom
 	Tooltip:
-	    '''
+		'''
 		Increases the amount of health healed by mushrooms to 100
 		Grants the honey buff while not moving and not using weapons
 		You can walk on honey blocks and swim through honey without being slowed down

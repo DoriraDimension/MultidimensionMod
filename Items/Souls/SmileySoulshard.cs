@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.GameContent.Creative;
-using MultidimensionMod.Rarities.Souls;
+using MultidimensionMod.Rarities;
 using Terraria.Localization;
 
 namespace MultidimensionMod.Items.Souls

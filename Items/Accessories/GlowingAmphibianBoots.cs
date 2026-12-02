@@ -32,7 +32,6 @@ namespace MultidimensionMod.Items.Accessories
             .AddIngredient(ItemID.AmphibianBoots)
             .AddIngredient(ModContent.ItemType<ToadLeg>())
             .AddIngredient(ModContent.ItemType<GlowingMushmatter>(), 4)
-            .AddIngredient(ItemID.Bone, 10)
             .AddTile(TileID.TinkerersWorkbench)
             .Register();
         }

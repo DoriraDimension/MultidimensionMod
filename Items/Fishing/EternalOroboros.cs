@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+﻿/*using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -23,7 +23,7 @@ namespace MultidimensionMod.Items.Fishing
 
         public override bool IsQuestFish() => true;
 
-        public override bool IsAnglerQuestAvailable() => false;//Main.hardMode;
+        public override bool IsAnglerQuestAvailable() => Main.hardMode;
 
         public override void AnglerQuestChat(ref string description, ref string catchLocation)
         {
@@ -53,3 +53,4 @@ namespace MultidimensionMod.Items.Fishing
         }
     }
 }
+*/

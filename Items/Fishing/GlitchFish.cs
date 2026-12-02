@@ -1,4 +1,4 @@
-﻿using Terraria.ModLoader;
+﻿/*using Terraria.ModLoader;
 using Terraria.ID;
 using System.Collections.Generic;
 using Terraria.Localization;
@@ -44,4 +44,4 @@ namespace MultidimensionMod.Items.Fishing
             }
         }
     }
-}
+}*/

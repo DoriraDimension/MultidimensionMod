@@ -19,6 +19,7 @@ using System.Linq;
 using Terraria.GameContent.ItemDropRules;
 //using MultidimensionMod.Items.Placeables.Biomes.Mire;
 using MultidimensionMod.Items.Placeables.Biomes.FrozenUnderworld;
+using MultidimensionMod.Items.Tools.Misc;
 //using MultidimensionMod.Items.Placeables.Biomes.Inferno;
 
 namespace MultidimensionMod.Common.Globals.Items

@@ -1,4 +1,4 @@
-﻿using MultidimensionMod.Rarities.Souls;
+﻿using MultidimensionMod.Rarities;
 using MultidimensionMod.Common.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

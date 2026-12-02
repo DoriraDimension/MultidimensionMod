@@ -7,6 +7,7 @@ using Terraria.Localization;
 using Microsoft.Xna.Framework;
 using MultidimensionMod.Common.Players;
 using MultidimensionMod.Utilities;
+using MultidimensionMod.Items.Tools.Misc;
 
 namespace MultidimensionMod.Items.Materials
 {
@@ -29,7 +30,7 @@ namespace MultidimensionMod.Items.Materials
 			Item.useTime = 15;
 			Item.UseSound = SoundID.Item2;
 			Item.consumable = true;
-			Item.buffType = 47; //Frozen
+			Item.buffType = BuffID.Frozen;
 			Item.buffTime = 900;
 		}
 

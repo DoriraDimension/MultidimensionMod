@@ -5,6 +5,7 @@ using Terraria.ModLoader;
 using Terraria.ID;
 using MultidimensionMod.Common.Globals;
 using MultidimensionMod.Tiles;
+using MultidimensionMod.Tiles.Furniture.Stations;
 
 namespace MultidimensionMod.Items.Tools.DevTools
 {

@@ -10,6 +10,7 @@ using Terraria.ModLoader.Utilities;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;
 using Terraria.GameContent.Bestiary;
+using MultidimensionMod.Items.Vanity.Masks;
 
 namespace MultidimensionMod.NPCs.Ocean
 {
@@ -33,7 +34,7 @@ namespace MultidimensionMod.NPCs.Ocean
 			NPC.DeathSound = SoundID.NPCDeath33;
 			NPC.value = Item.buyPrice(0, 2, 50, 7);
 			NPC.knockBackResist = 0f;
-			NPC.aiStyle = 56;
+			NPC.aiStyle = NPCAIStyleID.DungeonSpirit;
 			AIType = NPCID.DungeonSpirit;
 			AnimationType = NPCID.Bird;
 			Banner = NPC.type;

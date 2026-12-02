@@ -17,6 +17,7 @@ using MultidimensionMod.Items.Weapons.Ranged.Guns;
 using MultidimensionMod.Items.Weapons.Ranged.Others;
 using MultidimensionMod.Items.Weapons.Ranged.RocketLaunchers;
 using MultidimensionMod.Items.Weapons.Summon;
+using MultidimensionMod.Items.Weapons.Summon.Minions;
 using MultidimensionMod.Items.Weapons.Typeless;
 using Terraria;
 using Terraria.GameContent;

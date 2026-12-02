@@ -14,6 +14,7 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using MultidimensionMod.Items.Materials.Mushrooms;
 using MultidimensionMod.Items.Potions.Food;
+using MultidimensionMod.Items.Weapons.Summon.Minions;
 
 namespace MultidimensionMod.UI
 {

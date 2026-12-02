@@ -1,10 +1,10 @@
-﻿using MultidimensionMod.NPCs.Critters;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.GameContent.Creative;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
+using MultidimensionMod.NPCs.Ocean;
 
 namespace MultidimensionMod.Items.Critters
 {

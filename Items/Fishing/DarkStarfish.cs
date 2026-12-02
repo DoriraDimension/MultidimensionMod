@@ -1,4 +1,4 @@
-﻿using System;
+﻿/*using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -22,4 +22,4 @@ namespace MultidimensionMod.Items.Fishing
             Item.value = Item.sellPrice(0, 0, 0, 10);
         }
     }
-}
+}*/

@@ -1,4 +1,4 @@
-﻿using MultidimensionMod.Rarities.Souls;
+﻿using MultidimensionMod.Rarities;
 using Terraria.DataStructures;
 using Terraria;
 using Terraria.ID;

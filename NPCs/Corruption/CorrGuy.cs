@@ -12,6 +12,7 @@ using MultidimensionMod.Base;
 using System;
 using MultidimensionMod.NPCs.Bosses.MushroomMonarch;
 using Terraria.Audio;
+using MultidimensionMod.Items.Vanity.Masks;
 
 namespace MultidimensionMod.NPCs.Corruption
 {

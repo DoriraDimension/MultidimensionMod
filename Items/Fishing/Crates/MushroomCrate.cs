@@ -3,6 +3,7 @@ using MultidimensionMod.Common.Systems;
 using MultidimensionMod.Items.Materials;
 using MultidimensionMod.Items.Summons;
 using MultidimensionMod.Tiles;
+using MultidimensionMod.Tiles.Furniture;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;

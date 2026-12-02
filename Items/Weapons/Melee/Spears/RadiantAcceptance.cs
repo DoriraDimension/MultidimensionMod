@@ -8,6 +8,7 @@ using Terraria.GameContent.Creative;
 using System.Collections.Generic;
 using Terraria.Localization;
 using Microsoft.Xna.Framework;
+using MultidimensionMod.Tiles.Furniture.Stations;
 
 namespace MultidimensionMod.Items.Weapons.Melee.Spears
 {
