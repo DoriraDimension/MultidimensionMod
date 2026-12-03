@@ -62,7 +62,7 @@ namespace MultidimensionMod.UI
                 pad += 40;
                 BgSprite.Append(new TradingPanelUI(new Item(ModContent.ItemType<Rimeberry>(), 4), new Item(ModContent.ItemType<Mirrorberry>()), 4) { Top = new StyleDimension(pad, 0) });
                 pad += 40;
-                BgSprite.Append(new TradingPanelUI(new Item(ItemID.Acorn, 15), new Item(ModContent.ItemType<MadnessCaller>()), 15) { Top = new StyleDimension(pad, 0) });
+                BgSprite.Append(new TradingPanelUI(new Item(ItemID.Acorn, 45), new Item(ModContent.ItemType<MadnessCaller>()), 45) { Top = new StyleDimension(pad, 0) });
                 pad += 40;
                 BgSprite.Append(new TradingPanelUI(new Item(ItemID.HellstoneBar, 10), new Item(ModContent.ItemType<CerebroAlloy>()), 10) { Top = new StyleDimension(pad, 0) });
                 pad += 40;

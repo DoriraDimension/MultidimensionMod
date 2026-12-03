@@ -1153,7 +1153,7 @@ GolemSoul: {
 	Tooltip: ""
 	Lore:
 		'''
-		When the lands started to experience one disaster after another, the lihzahrds locked themself in their temple to be safe. 
+		When the lands started to experience one disaster after another, the lihzahrds locked themselves in their temple to be safe. 
 		To be really sure that nothing enters and kills them all, they created a golem made of the same material as their temple. 
 		It was modeled after the sun deity they see in their dreams, powered by pure solar energy. 
 		The Golem isn't much, a solid protector against unwanted guests, but not a fighter either.
@@ -2488,7 +2488,7 @@ TundraFall: {
 	Lore:
 		'''
 		The art of ice magic was first taught by the northern king Odin,
-		the chosen drakerider who learned those arts from the royal drakes themself.
+		the chosen drakerider who learned those arts from the royal drakes themselves.
 		Just like how he learned it, he would only teach it to the ones he sees as worthy.
 		All to avoid the powers being put into the wrong hands.
 		'''

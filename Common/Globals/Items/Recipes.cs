@@ -9,6 +9,7 @@ using Terraria;
 using Terraria.Localization;
 using Terraria.ID;
 using MultidimensionMod.Items.Placeables.Biomes;
+using MultidimensionMod.Items.Fishing;
 
 namespace MultidimensionMod.Common.Globals.Items
 {
@@ -310,6 +311,8 @@ namespace MultidimensionMod.Common.Globals.Items
                 fish.AddIngredient(ItemID.Bass, 2);
                 fish.AddIngredient(ItemID.Tuna, 2);
                 fish.AddIngredient(ItemID.Trout, 2);
+                fish.AddIngredient(ItemID.FlarefinKoi, 2);
+                fish.AddIngredient(ModContent.ItemType<StargazerBass>(), 2);
                 fish.AddIngredient(ItemID.ChaosFish);
                 fish.AddTile(TileID.WorkBenches);
                 fish.Register();

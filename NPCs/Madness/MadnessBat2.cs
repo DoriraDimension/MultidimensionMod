@@ -1,18 +1,19 @@
-﻿using MultidimensionMod.Items.Materials;
-using MultidimensionMod.Dusts;
-using MultidimensionMod.Biomes;
-using MultidimensionMod.Base;
-using MultidimensionMod.Items;
-using System;
+﻿using System;
 using Microsoft.Xna.Framework;
+using MultidimensionMod.Base;
+using MultidimensionMod.Biomes;
+using MultidimensionMod.Dusts;
+using MultidimensionMod.Items;
+using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Items.Placeables.Banners;
+using MultidimensionMod.Items.Summons;
 using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
-using Terraria.GameContent.ItemDropRules;
-using Terraria.GameContent.Bestiary;
-using Terraria.Audio;
-using MultidimensionMod.Items.Placeables.Banners;
 
 namespace MultidimensionMod.NPCs.Madness
 {
@@ -38,7 +39,7 @@ namespace MultidimensionMod.NPCs.Madness
             NPC.value = Item.sellPrice(0, 0, 8, 30);
             NPC.lavaImmune = true;
             NPC.netAlways = true;
-            NPC.aiStyle = 14;
+            NPC.aiStyle = NPCAIStyleID.Bat;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
             Banner = NPC.type;
@@ -172,6 +173,7 @@ namespace MultidimensionMod.NPCs.Madness
         public override void ModifyNPCLoot(NPCLoot NPCloot)
         {
             NPCloot.Add(ItemDropRule.Common(ModContent.ItemType<MadnessFragment>(), 3, 1, 2));
+            NPCloot.Add(ItemDropRule.Common(ModContent.ItemType<MadnessCaller>(), 100, 1, 1));
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

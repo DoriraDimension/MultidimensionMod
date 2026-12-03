@@ -12,6 +12,7 @@ using Terraria.ModLoader.Utilities;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;
 using Terraria.Audio;
+using MultidimensionMod.Items.Summons;
 
 namespace MultidimensionMod.NPCs.Madness
 {
@@ -76,7 +77,7 @@ namespace MultidimensionMod.NPCs.Madness
 		public override void ModifyNPCLoot(NPCLoot NPCloot)
 		{
 			NPCloot.Add(ItemDropRule.Common(ModContent.ItemType<MadnessFragment>(), 3, 1, 2));
-            NPCloot.Add(ItemDropRule.Common(ModContent.ItemType<ShadeEye>(), 100));
+			NPCloot.Add(ItemDropRule.Common(ModContent.ItemType<MadnessCaller>(), 200, 1, 1)); //0.5%
         }
 
 		public override void HitEffect(NPC.HitInfo hit)

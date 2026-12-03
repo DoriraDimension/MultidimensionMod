@@ -47,13 +47,5 @@ namespace MultidimensionMod.Items.Summons
 				Main.NewText(Language.GetTextValue(status), Color.Gold);
 			return true;
 		}
-
-		public override void AddRecipes()
-		{
-			CreateRecipe()
-			.AddIngredient(ModContent.ItemType<MadnessFragment>(), 10)
-			.AddTile(TileID.MythrilAnvil)
-			.Register();
-		}
 	}
 }
