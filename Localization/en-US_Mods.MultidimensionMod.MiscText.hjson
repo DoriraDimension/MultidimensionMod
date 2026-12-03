@@ -19,6 +19,7 @@ SynchDone: Synched
 SynchStart: Let's go
 NoHandgunReTier: With Handgun re-tier config disabled
 EnabledBootsCondition: With boot accessory additions enabled
+GenericSoulWasUsedTooltip: No more power left to claim within this soul
 
 DeathMessages: {
 	Socks: "{0} died from the pain of wearing wet socks."

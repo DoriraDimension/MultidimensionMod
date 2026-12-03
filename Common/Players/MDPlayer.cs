@@ -155,6 +155,17 @@ namespace MultidimensionMod.Common.Players
         public bool Frocket = false;
         public bool GABoots = false;
         public bool HoneyHealthy = false;
+        #region Camera controls
+        public bool CameraFocusActive;
+        public bool CameraReturning;
+        public Vector2 CameraFocusTarget;
+        public Vector2 CameraPosition;
+        public float CameraFocusSpeed = 0.08f;
+        #endregion
+        #region Screenshakage
+        public float ScreenShakeIntensity;
+        public int ScreenShakeTime;
+        #endregion
 
         public override void ResetEffects()
         {
@@ -1823,6 +1834,74 @@ namespace MultidimensionMod.Common.Players
 
                 FoodBuffUpgradedByStarvingLarva = true;
                 LastFoodBuffType = newBuff;
+            }
+        }
+
+        public void SetCameraFocus(Vector2 target, float speed = 0.08f)
+        {
+            if (!CameraFocusActive && !CameraReturning)
+                CameraPosition = Main.screenPosition;
+
+            CameraFocusActive = true;
+            CameraReturning = false;
+
+            CameraFocusTarget = target;
+            CameraFocusSpeed = MathHelper.Clamp(speed, 0.001f, 1f);
+        }
+
+        public void ResetCameraFocus()
+        {
+            CameraFocusActive = false;
+            CameraReturning = true;
+        }
+
+        public void StartScreenShake(float intensity, int duration)
+        {
+            ScreenShakeIntensity = Math.Max(ScreenShakeIntensity, intensity);
+            ScreenShakeTime = Math.Max(ScreenShakeTime, duration);
+        }
+
+        public override void ModifyScreenPosition()
+        {
+            if (!CameraFocusActive && !CameraReturning)
+                return;
+
+            Vector2 targetPosition = CameraFocusActive
+                ? CameraFocusTarget
+                : Player.Center;
+
+            Vector2 desiredScreenPosition = targetPosition -
+                new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f);
+
+            CameraPosition = Vector2.Lerp(
+                CameraPosition,
+                desiredScreenPosition,
+                CameraFocusSpeed
+            );
+
+            Main.screenPosition = CameraPosition;
+
+            if (CameraReturning &&
+                Vector2.DistanceSquared(CameraPosition, desiredScreenPosition) < 4f)
+            {
+                CameraReturning = false;
+            }
+
+            if (ScreenShakeTime > 0)
+            {
+                Vector2 shakeOffset = Main.rand.NextVector2Circular(
+                    ScreenShakeIntensity,
+                    ScreenShakeIntensity
+                );
+
+                Main.screenPosition += shakeOffset;
+
+                ScreenShakeTime--;
+                ScreenShakeIntensity *= 0.96f;
+            }
+            else
+            {
+                ScreenShakeIntensity = 0f;
             }
         }
     }

@@ -284,29 +284,39 @@ namespace MultidimensionMod.Common.Systems
 
     public class MemorySystem : ModSystem
     {
-        public static bool seenMemory;
+        public static bool seenFungusMemory;
         public static bool summonedMoonSword;
+        public static bool obtainedSlimeBelt;
+        public static bool obtainedSlimeBelt2;
 
         public override void OnWorldLoad()
         {
-            seenMemory = false;
+            seenFungusMemory = false;
             summonedMoonSword = false;
+            obtainedSlimeBelt = false;
+            obtainedSlimeBelt2 = false;
         }
 
         public override void OnWorldUnload()
         {
-            seenMemory = false;
+            seenFungusMemory = false;
             summonedMoonSword = false;
+            obtainedSlimeBelt = false;
+            obtainedSlimeBelt2 = false;
         }
 
         public override void SaveWorldData(TagCompound tag)
         {
             var downed = new List<string>();
 
-            if (seenMemory)
-                downed.Add("seenMemory");
+            if (seenFungusMemory)
+                downed.Add("seenFungusMemory");
             if (summonedMoonSword)
                 downed.Add("summonedMoonSword");
+            if (obtainedSlimeBelt)
+                downed.Add("obtainedSlimeBelt");
+            if (obtainedSlimeBelt2)
+                downed.Add("obtainedSlimeBelt2");
 
             tag["memory"] = downed;
         }
@@ -315,23 +325,29 @@ namespace MultidimensionMod.Common.Systems
         {
             var downed = tag.GetList<string>("memory");
 
-            seenMemory = downed.Contains("seenMemory");
+            seenFungusMemory = downed.Contains("seenMemory");
             summonedMoonSword = downed.Contains("summonedMoonSword");
+            obtainedSlimeBelt = downed.Contains("obtainedSlimeBelt");
+            obtainedSlimeBelt2 = downed.Contains("obtainedSlimeBelt2");
         }
 
         public override void NetSend(BinaryWriter writer)
         {
             var flags = new BitsByte();
-            flags[0] = seenMemory;
+            flags[0] = seenFungusMemory;
             flags[1] = summonedMoonSword;
+            flags[2] = obtainedSlimeBelt;
+            flags[3] = obtainedSlimeBelt2;
             writer.Write(flags);
         }
 
         public override void NetReceive(BinaryReader reader)
         {
             BitsByte flags = reader.ReadByte();
-            seenMemory = flags[0];
+            seenFungusMemory = flags[0];
             summonedMoonSword = flags[1];
+            obtainedSlimeBelt = flags[2];
+            obtainedSlimeBelt2 = flags[3];
         }
     }
 }

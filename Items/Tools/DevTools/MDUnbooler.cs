@@ -33,17 +33,12 @@ namespace MultidimensionMod.Items.Tools.DevTools
             DownedSystem.seenDungeon = false;
             DownedSystem.seenTemple = false;
             DownedSystem.seenAether = false;
-            DownedSystem.metAdel = false;
-            DownedSystem.metVertrarius = false;
             DownedSystem.metDapper = false;
-            DownedSystem.listenedToNonsense = false;
             DownedSystem.seenMushroom = false;
             DownedSystem.seenInferno = false;
             DownedSystem.seenVolcano = false;
             DownedSystem.seenMire = false;
             DownedSystem.seenLake = false;
-            MemorySystem.seenMemory = false;
-            MemorySystem.summonedMoonSword = false;
             DownedSystem.consumedTheFish = false;
             DownedSystem.usedLicense = false;
             DownedSystem.metAdmin = false;

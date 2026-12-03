@@ -43,7 +43,7 @@ namespace MultidimensionMod.Items.Souls
         {
             if (Synched)
             {
-                if (MemorySystem.seenMemory)
+                if (MemorySystem.seenFungusMemory)
                 {
                     TooltipLine line = new(Mod, "MemorySeen", Language.GetTextValue("Mods.MultidimensionMod.Items.GlowshroomSoul.MemorySeen"))
                     {
@@ -80,7 +80,7 @@ namespace MultidimensionMod.Items.Souls
 
         public override bool CanUseItem(Player player)
         {
-            if (MemorySystem.seenMemory)
+            if (MemorySystem.seenFungusMemory)
             {
                 return false;
             }
@@ -258,7 +258,7 @@ namespace MultidimensionMod.Items.Souls
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.DD2_WitherBeastAuraPulse, Projectile.position);
-            MemorySystem.seenMemory = true;
+            MemorySystem.seenFungusMemory = true;
             int dustIndex = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, DustID.GlowingMushroom, 0f, 0f, 69, default(Color), 2f);
         }
 

@@ -263,7 +263,7 @@ QueenBelt: {
 		Increases movement speed by 5%.
 		Increases movement speed by 10% when moving up or down.
 		Restores a small fraction of flight time upon getting hit.
-		Seriously why do legless slimes keep having these?
+		'The result of a fused existence, bearing the bounciness of the pink gel and the agility of an assassin.'
 		'''
 }
 
@@ -272,7 +272,7 @@ RoyalBelt: {
 	Tooltip:
 		'''
 		Increases jump height and jump speed by 50%. 
-		The King Slime's belt, if he had legs.
+		'The result of a fused existence, bearing the elasticity of the blue gel and the agility of a shinobi.'
 		'''
 }
 
@@ -1163,6 +1163,7 @@ GolemSoul: {
 KingSlimeSoul: {
 	DisplayName: Soul of the King Slime
 	Tooltip: ""
+	UseTip: Use to extract a slimy artifact
 	Lore:
 		'''
 		A large group of Blue Slimes got hit by a massive energy strike,
@@ -5046,4 +5047,9 @@ HoneyMushroom: {
 		Grants the honey buff while not moving and not using weapons
 		You can walk on honey blocks and swim through honey without being slowed down
 		'''
+}
+
+SoulMemoryResetter: {
+	DisplayName: Soul Lobotomizer
+	Tooltip: Resets all soul memories
 }
