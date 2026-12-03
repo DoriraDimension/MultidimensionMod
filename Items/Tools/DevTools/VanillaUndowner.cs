@@ -32,6 +32,8 @@ namespace MultidimensionMod.Items.Tools.DevTools
                 NPC.downedSlimeKing = false;
                 NPC.downedBoss1 = false;
                 NPC.downedBoss2 = false;
+                DownedSystem.downedEaterOfWorlds = false;
+                DownedSystem.downedBrainOfCthulhu = false;
                 NPC.downedQueenBee = false;
                 NPC.downedBoss3 = false;
                 NPC.downedDeerclops = false;

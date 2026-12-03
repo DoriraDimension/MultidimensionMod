@@ -42,8 +42,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.KingSlimePetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<RoyalBelt>(), 3));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<KingSlimeSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedKingSlimeCondition(), ModContent.ItemType<KingSlimeSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 
@@ -51,7 +50,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.EyeOfCthulhuPetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<EyeSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedEyeCondition(), ModContent.ItemType<EyeSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 
@@ -72,7 +71,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
                 LeadingConditionRule leadingConditionRule = new(new Conditions.LegacyHack_IsABoss());
                 LeadingConditionRule leadingConditionRule2 = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(leadingConditionRule2.OnSuccess(ItemDropRule.Common(ItemID.EaterOfWorldsPetItem, 10)));
-                leadingConditionRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<WormSoul>()));
+                leadingConditionRule.OnSuccess(ItemDropRule.ByCondition(new NotDownedEaterCondition(), ModContent.ItemType<WormSoul>()));
                 npcLoot.Add(leadingConditionRule);
                 npcLoot.Add(leadingConditionRule2);
             }
@@ -81,8 +80,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.BrainOfCthulhuPetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BrainSoul>()));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<NeuralWaves>(), 5));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedBrainCondition(), ModContent.ItemType<BrainSoul>()));
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Comprehension>(), 5));
                 npcLoot.Add(leadingConditionRule);
             }
@@ -91,7 +89,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.QueenBeePetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BeeSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedBeeCondition(), ModContent.ItemType<BeeSoul>()));
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TerrorNest>(), 10));
                 npcLoot.Add(leadingConditionRule);
             }
@@ -102,7 +100,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.SkeletronPetItem, 10));
                 npcLoot.Add(ItemDropRule.Common(ItemID.BoneKey, 10000));
                 npcLoot.Add(ItemDropRule.Common(ItemID.Bone, 1, 25, 35));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SkeletonSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedSkeletonCondition(), ModContent.ItemType<SkeletonSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 
@@ -110,22 +108,21 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.DeerclopsPetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<DeerSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedDeerCondition(), ModContent.ItemType<DeerSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 
             if (NPC.type == NPCID.WallofFlesh)
             {
                 npcLoot.Add(ItemDropRule.Common(ItemID.FleshBlock, 1, 40, 50));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WallSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new IsNotHardmode(), ModContent.ItemType<WallSoul>()));
             }
 
             if (NPC.type == NPCID.QueenSlimeBoss)
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.QueenSlimePetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<QueenBelt>(), 3));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WomanSlimeSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedQSlimeCondition(), ModContent.ItemType<WomanSlimeSoul>()));
                 npcLoot.Add(ItemDropRule.Common(ItemID.PinkGel, 1, 10, 25));
                 npcLoot.Add(leadingConditionRule);
             }
@@ -135,7 +132,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
                 LeadingConditionRule leadingConditionRule = new LeadingConditionRule(new Conditions.MissingTwin());
                 LeadingConditionRule leadingConditionRule2 = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(leadingConditionRule2.OnSuccess(ItemDropRule.Common(ItemID.TwinsPetItem, 10)));
-                leadingConditionRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<TwinSoul>()));
+                leadingConditionRule.OnSuccess(ItemDropRule.ByCondition(new NotDownedTwinsCondition(), ModContent.ItemType<TwinSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 
@@ -143,7 +140,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.DestroyerPetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MetalWormSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedWormCondition(), ModContent.ItemType<MetalWormSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 
@@ -151,7 +148,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.SkeletronPrimePetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<PrimeSoul>(), 4));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedPrimeCondition(), ModContent.ItemType<PrimeSoul>(), 4));
                 npcLoot.Add(leadingConditionRule);
             }
 
@@ -159,7 +156,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.PlanteraPetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<PlantSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedPlantCondition(), ModContent.ItemType<PlantSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 
@@ -167,7 +164,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.GolemPetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<GolemSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedGolemCondition(), ModContent.ItemType<GolemSoul>()));
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<IdolMask>(), 3));
                 npcLoot.Add(leadingConditionRule);
             }
@@ -177,7 +174,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.FairyQueenPetItem, 10));
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Prismatine>(), 1, 10, 15));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<EmpressSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedEmpressCondition(), ModContent.ItemType<EmpressSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 
@@ -186,7 +183,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.DukeFishronPetItem, 10));
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TidalQuartz>(), 1, 10, 15));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<DukeSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedDukeCondition(), ModContent.ItemType<DukeSoul>()));
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<OldSeaCrown>(), 20));
                 npcLoot.Add(leadingConditionRule);
             }
@@ -195,7 +192,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.LunaticCultistPetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CultistSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedCultCondition(), ModContent.ItemType<CultistSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 
@@ -203,7 +200,7 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 LeadingConditionRule leadingConditionRule = new(new Conditions.NotMasterMode());
                 leadingConditionRule.OnSuccess(ItemDropRule.Common(ItemID.MoonLordPetItem, 10));
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MoonSoul>()));
+                npcLoot.Add(ItemDropRule.ByCondition(new NotDownedMoonCondition(), ModContent.ItemType<MoonSoul>()));
                 npcLoot.Add(leadingConditionRule);
             }
 

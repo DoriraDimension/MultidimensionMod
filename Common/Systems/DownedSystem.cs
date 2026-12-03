@@ -34,6 +34,8 @@ namespace MultidimensionMod.Common.Systems
         public static bool metAdmin;
         public static bool gottenShadeEye;
         public static bool survivedMadness;
+        public static bool downedEaterOfWorlds;
+        public static bool downedBrainOfCthulhu;
 
         public override void OnWorldLoad()
         {
@@ -63,6 +65,8 @@ namespace MultidimensionMod.Common.Systems
             metAdmin = false;
             gottenShadeEye = false;
             survivedMadness = false;
+            downedEaterOfWorlds = false;
+            downedBrainOfCthulhu = false;
         }
 
         public override void OnWorldUnload()
@@ -93,6 +97,8 @@ namespace MultidimensionMod.Common.Systems
             metAdmin = false;
             gottenShadeEye = false;
             survivedMadness = false;
+            downedEaterOfWorlds = false;
+            downedBrainOfCthulhu = false;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -151,6 +157,10 @@ namespace MultidimensionMod.Common.Systems
                 downed.Add("gottenShadeEye");
             if (survivedMadness)
                 downed.Add("survivedMadness");
+            if (downedEaterOfWorlds)
+                downed.Add("downedEaterOfWorlds");
+            if (downedBrainOfCthulhu)
+                downed.Add("downedBrainOfCthulhu");
 
             tag["downed"] = downed;
         }
@@ -185,6 +195,8 @@ namespace MultidimensionMod.Common.Systems
             metAdmin = downed.Contains("metAdmin");
             gottenShadeEye = downed.Contains("gottenShadeEye");
             survivedMadness = downed.Contains("survivedMadness");
+            downedEaterOfWorlds = downed.Contains("downedEaterOfWorlds");
+            downedBrainOfCthulhu = downed.Contains("downedBrainOfCthulhu");
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -225,6 +237,8 @@ namespace MultidimensionMod.Common.Systems
             var flags4 = new BitsByte();
             flags4[0] = gottenShadeEye;
             flags4[1] = survivedMadness;
+            flags4[2] = downedEaterOfWorlds;
+            flags4[3] = downedBrainOfCthulhu;
             writer.Write(flags3);
         }
 
@@ -263,6 +277,8 @@ namespace MultidimensionMod.Common.Systems
             BitsByte flags4 = reader.ReadByte();
             gottenShadeEye = flags4[0];
             survivedMadness = flags4[1];
+            downedEaterOfWorlds = flags4[2];
+            downedBrainOfCthulhu = flags4[3];
         }
     }
 

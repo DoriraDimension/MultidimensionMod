@@ -9,6 +9,7 @@ using MultidimensionMod.Biomes;
 using MultidimensionMod.Buffs.Debuffs;
 using MultidimensionMod.Common.Globals;
 using MultidimensionMod.Common.Players;
+using MultidimensionMod.Common.Systems;
 using MultidimensionMod.Dusts;
 using MultidimensionMod.Items.Accessories;
 using MultidimensionMod.Items.Summons;
@@ -189,7 +190,8 @@ namespace MultidimensionMod
             }
         }
 
-		//Here we rewrite bestiary entries for vanilla enemies to fall in line with our own lore
+        #region Vanilla bestiary rewrites
+        //Here we rewrite bestiary entries for vanilla enemies to fall in line with our own lore
         public override void SetBestiary(NPC npc, BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
 			if (ModContent.GetInstance<MDConfig>().VanillaBestiaryRewrite)
@@ -436,6 +438,7 @@ namespace MultidimensionMod
                 }
             }
         }
+        #endregion
 
         public override void ModifyHitPlayer(Terraria.NPC npc, Terraria.Player target, ref Terraria.Player.HurtModifiers modifiers)
         {
@@ -612,6 +615,18 @@ namespace MultidimensionMod
 			}
 			return null;
 		}
+
+        public override void OnKill(NPC npc)
+        {
+            if (npc.type == NPCID.EaterofWorldsHead)
+            {
+                DownedSystem.downedEaterOfWorlds = true;
+            }
+            if (npc.type == NPCID.BrainofCthulhu)
+            {
+                DownedSystem.downedBrainOfCthulhu = true;
+            }
+        }
 
         public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
         {
