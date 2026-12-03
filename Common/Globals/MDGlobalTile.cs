@@ -21,10 +21,6 @@ namespace MultidimensionMod.Common.Globals
 
         public override void RandomUpdate(int i, int j, int type)
         {
-            if (type == ModContent.TileType<ColdAsh>() && Main.rand.NextBool(3000))
-            {
-                WorldGen.PlaceTile(i, j - 1, ModContent.TileType<Iceblossom>(), mute: true);
-            }
             if (type == TileID.Grass || type == TileID.JungleGrass || type == TileID.CorruptGrass || type == TileID.CorruptJungleGrass || type == TileID.CrimsonGrass || type == TileID.CrimsonJungleGrass || type == TileID.MushroomGrass || type == ModContent.TileType<Mycelium>() || type == TileID.HallowedGrass)
             {
                 if (MDWorld.MadnessMoon)

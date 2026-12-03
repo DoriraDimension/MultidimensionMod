@@ -14,6 +14,8 @@ namespace MultidimensionMod.Items.Placeables.Biomes.ShroomForest
         {
             //DisplayName.SetDefault("Mycelium Seeds");
             //Tooltip.SetDefault("Plants Mycelium");
+            ItemID.Sets.GrassSeeds[Type] = true;
+            ItemID.Sets.GrassSeedDirtTiles[Type] = [TileID.Dirt];
             ItemID.Sets.DisableAutomaticPlaceableDrop[Type] = true;
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 25;
         }		
@@ -30,22 +32,8 @@ namespace MultidimensionMod.Items.Placeables.Biomes.ShroomForest
             Item.useTime = 15;
             Item.autoReuse = true;
             Item.useTurn = true;
-            Item.consumable = true;		
-        }
-
-        public override bool? UseItem(Player player)
-        {
-            Tile tile = Framing.GetTileSafely(Player.tileTargetX, Player.tileTargetY);
-
-            if (tile.HasTile && tile.TileType == TileID.Dirt && player.IsInTileInteractionRange(Player.tileTargetX, Player.tileTargetY, TileReachCheckSettings.Simple))
-            {
-                Main.tile[Player.tileTargetX, Player.tileTargetY].TileType = (ushort)ModContent.TileType<Mycelium>();
-                SoundEngine.PlaySound(SoundID.Dig, player.Center);
-
-                return true;
-            }
-
-            return false;
+            Item.consumable = true;
+            Item.createTile = ModContent.TileType<Mycelium>();
         }
     }
 }
