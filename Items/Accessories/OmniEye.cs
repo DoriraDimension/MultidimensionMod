@@ -73,6 +73,7 @@ namespace MultidimensionMod.Items.Accessories
 			.AddIngredient(ModContent.ItemType<EyeofDesire>())
             .AddIngredient(ModContent.ItemType<EyeoftheFisher>())
             .AddIngredient(ModContent.ItemType<EyeofthePurifier>())
+            .AddIngredient(ModContent.ItemType<MadnessFragment>(), 15)
             .AddIngredient(ModContent.ItemType<DarkMatterClump>(), 10)
 			.AddOnCraftCallback(delegate (Recipe recipe, Item Item, List<Item> consumedItems, Item destinationStack) 
 			 {

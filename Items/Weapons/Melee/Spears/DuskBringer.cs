@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.GameContent.Creative;
+using MultidimensionMod.Items.Materials;
 
 namespace MultidimensionMod.Items.Weapons.Melee.Spears
 {
@@ -43,7 +44,7 @@ namespace MultidimensionMod.Items.Weapons.Melee.Spears
             CreateRecipe()
 			.AddIngredient(ItemID.DarkLance)
 			.AddIngredient(ModContent.ItemType<MoltenLance>())
-			.AddIngredient(ItemID.SoulofNight, 8)
+			.AddIngredient(ModContent.ItemType<ShadowPearl>(), 8)
 			.AddTile(TileID.Anvils)
 			.Register();
 		}

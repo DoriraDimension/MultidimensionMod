@@ -304,6 +304,14 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<EyeofDesire>(), 20));
             }
+            if (NPC.type == NPCID.GoblinSorcerer)
+            {
+                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<ShadowPearl>(), 10, 1, 2));
+            }
+            if (NPC.type == NPCID.GoblinSummoner)
+            {
+                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<ShadowPearl>(), 1, 5, 8));
+            }
 
             if ((NPC.type == NPCID.WallCreeper) || (NPC.type == NPCID.WallCreeperWall) || (NPC.type == NPCID.BlackRecluse) || (NPC.type == NPCID.BlackRecluseWall) 
                 || (NPC.type == NPCID.JungleCreeper) || (NPC.type == NPCID.JungleCreeperWall) || (NPC.type == NPCID.BloodCrawler) || (NPC.type == NPCID.BloodCrawlerWall))

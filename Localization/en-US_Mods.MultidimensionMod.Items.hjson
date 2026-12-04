@@ -1151,6 +1151,7 @@ EyeSoul: {
 GolemSoul: {
 	DisplayName: Core of a Golem
 	Tooltip: ""
+	UseTip: Holds the power of sun
 	Lore:
 		'''
 		When the lands started to experience one disaster after another, the lihzahrds locked themselves in their temple to be safe. 
@@ -5052,4 +5053,20 @@ HoneyMushroom: {
 SoulMemoryResetter: {
 	DisplayName: Soul Lobotomizer
 	Tooltip: Resets all soul memories
+}
+
+ShadowPearl: {
+	DisplayName: Shadow Pearl
+	Tooltip: A finely polished pearl pulsing with shadowflame
+}
+
+FirstAssassinBelt: {
+	DisplayName: First Assassin's Belt
+	Tooltip:
+	    '''
+		Increases jump height and jump speed by 50%.
+		Increases movement speed by 5% and 10% when moving up or down.
+		Restores a small fraction of flight time upon getting hit.
+		Gives a chance to dodge attacks
+		'''
 }

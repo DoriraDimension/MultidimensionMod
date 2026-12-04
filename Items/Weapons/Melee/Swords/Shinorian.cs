@@ -1,12 +1,13 @@
-﻿using MultidimensionMod.Projectiles.Melee.Swords;
-using MultidimensionMod.Rarities;
+﻿using System.Collections.Generic;
 using Microsoft.Xna.Framework;
-using Terraria.GameContent.Creative;
+using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Projectiles.Melee.Swords;
+using MultidimensionMod.Rarities;
 using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
-using Terraria.ModLoader;
-using System.Collections.Generic;
 using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Weapons.Melee.Swords
 {
@@ -63,7 +64,8 @@ namespace MultidimensionMod.Items.Weapons.Melee.Swords
 			CreateRecipe()
 			.AddIngredient(ItemID.UnicornHorn)
 			.AddIngredient(ItemID.Obsidian, 18)
-			.AddIngredient(ItemID.SoulofFright, 6)
+            .AddIngredient(ModContent.ItemType<ShadowPearl>(), 12)
+            .AddIngredient(ItemID.SoulofFright, 6)
 			.AddTile(TileID.MythrilAnvil)
 			.Register();
 		}

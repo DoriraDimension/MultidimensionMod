@@ -288,6 +288,7 @@ namespace MultidimensionMod.Common.Systems
         public static bool summonedMoonSword;
         public static bool obtainedSlimeBelt;
         public static bool obtainedSlimeBelt2;
+        public static bool obtainedBrick;
 
         public override void OnWorldLoad()
         {
@@ -303,6 +304,7 @@ namespace MultidimensionMod.Common.Systems
             summonedMoonSword = false;
             obtainedSlimeBelt = false;
             obtainedSlimeBelt2 = false;
+            obtainedBrick = false;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -317,6 +319,8 @@ namespace MultidimensionMod.Common.Systems
                 downed.Add("obtainedSlimeBelt");
             if (obtainedSlimeBelt2)
                 downed.Add("obtainedSlimeBelt2");
+            if (obtainedBrick)
+                downed.Add("obtainedBrick");
 
             tag["memory"] = downed;
         }
@@ -329,6 +333,7 @@ namespace MultidimensionMod.Common.Systems
             summonedMoonSword = downed.Contains("summonedMoonSword");
             obtainedSlimeBelt = downed.Contains("obtainedSlimeBelt");
             obtainedSlimeBelt2 = downed.Contains("obtainedSlimeBelt2");
+            obtainedBrick = downed.Contains("obtainedBrick");
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -338,6 +343,7 @@ namespace MultidimensionMod.Common.Systems
             flags[1] = summonedMoonSword;
             flags[2] = obtainedSlimeBelt;
             flags[3] = obtainedSlimeBelt2;
+            flags[4] = obtainedBrick;
             writer.Write(flags);
         }
 
@@ -348,6 +354,7 @@ namespace MultidimensionMod.Common.Systems
             summonedMoonSword = flags[1];
             obtainedSlimeBelt = flags[2];
             obtainedSlimeBelt2 = flags[3];
+            obtainedBrick = flags[4];
         }
     }
 }

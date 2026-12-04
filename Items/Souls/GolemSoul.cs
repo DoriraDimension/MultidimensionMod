@@ -1,13 +1,14 @@
-﻿using MultidimensionMod.Rarities;
-using Terraria.DataStructures;
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using Microsoft.Xna.Framework.Graphics;
+﻿using System.Collections.Generic;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+using Microsoft.Xna.Framework.Graphics;
+using MultidimensionMod.Common.Systems;
+using MultidimensionMod.Rarities;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
 using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Souls
 {
@@ -27,12 +28,33 @@ namespace MultidimensionMod.Items.Souls
 			Item.width = 66;
 			Item.height = 66;
 			Item.rare = ModContent.RarityType<GolemSoulRarity>();
-		}
+            Item.useStyle = ItemUseStyleID.HoldUp;
+            Item.useTime = 30;
+            Item.useAnimation = 30;
+            //Item.shoot = ModContent.ProjectileType<GolemSoulEffect>();
+            Item.shootSpeed = 0f;
+        }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
             if (Synched)
             {
+                if (!MemorySystem.obtainedBrick)
+                {
+                    TooltipLine lineTip = new(Mod, "UseItem", Language.GetTextValue("Mods.MultidimensionMod.Items.GolemSoul.UseTip"))
+                    {
+                        OverrideColor = Color.LightGray
+                    };
+                    tooltips.Add(lineTip);
+                }
+                else if (MemorySystem.obtainedSlimeBelt)
+                {
+                    TooltipLine lineTip = new(Mod, "UseItem", Language.GetTextValue("Mods.MultidimensionMod.MiscText.GenericSoulWasUsedTooltip"))
+                    {
+                        OverrideColor = Color.LightGray
+                    };
+                    tooltips.Add(lineTip);
+                }
                 if (Main.keyState.PressingShift())
                 {
                     TooltipLine line = new(Mod, "Lore", Language.GetTextValue("Mods.MultidimensionMod.Items.GolemSoul.Lore"))

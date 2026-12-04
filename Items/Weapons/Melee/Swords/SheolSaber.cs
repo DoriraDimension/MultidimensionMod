@@ -55,8 +55,8 @@ namespace MultidimensionMod.Items.Weapons.Melee.Swords
 			CreateRecipe()
 		    .AddIngredient(ModContent.ItemType<BurningSaber>())
 			.AddIngredient(ItemID.DemoniteBar, 20)
-			.AddIngredient(ItemID.SoulofNight, 5)
-			.AddTile(TileID.MythrilAnvil)
+            .AddIngredient(ModContent.ItemType<ShadowPearl>(), 6)
+            .AddTile(TileID.MythrilAnvil)
 			.Register();
 		}
 
