@@ -313,5 +313,10 @@ CrystalCrunchBuff: {
 
 SparklyLungs: {
 	DisplayName: Sparkly Lungs
-	Description: Mods.MultidimensionMod.Buffs.SparklyLungs.Description
+	Description: Sparkling dust fills your lungs
+}
+
+JimmyBuff: {
+	Description: Forgot how to evil, so he good
+	DisplayName: Jimmy Buff
 }

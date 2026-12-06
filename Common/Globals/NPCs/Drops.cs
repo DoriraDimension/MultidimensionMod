@@ -439,6 +439,11 @@ namespace MultidimensionMod.Common.Globals.NPCs
             {
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WyvernMilk>(), 10));
             }
+
+            if (NPC.type == NPCID.FaceMonster)
+            {
+                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<JimmySkull>(), 100));
+            }
         }
     }
 }

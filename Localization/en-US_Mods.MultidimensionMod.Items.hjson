@@ -5063,10 +5063,15 @@ ShadowPearl: {
 FirstAssassinBelt: {
 	DisplayName: First Assassin's Belt
 	Tooltip:
-	    '''
+		'''
 		Increases jump height and jump speed by 50%.
 		Increases movement speed by 5% and 10% when moving up or down.
 		Restores a small fraction of flight time upon getting hit.
 		Gives a chance to dodge attacks
 		'''
+}
+
+JimmySkull: {
+	Tooltip: Summons Jimmy the friendly horror monster
+	DisplayName: Skull of Horror
 }
