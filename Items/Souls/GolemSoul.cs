@@ -5,10 +5,13 @@ using MultidimensionMod.Base;
 using MultidimensionMod.Common.Players;
 using MultidimensionMod.Common.Systems;
 using MultidimensionMod.Items.Accessories;
+using MultidimensionMod.Items.Weapons.Ranged.Others;
+using MultidimensionMod.Projectiles.Ranged;
 using MultidimensionMod.Rarities;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.Localization;
@@ -35,8 +38,14 @@ namespace MultidimensionMod.Items.Souls
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.useTime = 30;
             Item.useAnimation = 30;
-            //Item.shoot = ModContent.ProjectileType<GolemSoulEffect>();
+            Item.shoot = ModContent.ProjectileType<GolemSoulEffect>();
             Item.shootSpeed = 0f;
+        }
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            Projectile.NewProjectile(source, player.Center - new Vector2(0f, 2000f), Vector2.Zero, type, 0, 0f, player.whoAmI);
+            return false;
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
@@ -80,7 +89,7 @@ namespace MultidimensionMod.Items.Souls
 
         public override bool CanUseItem(Player player)
         {
-            if (Synched && !MemorySystem.obtainedBrick)
+            if (Synched && !MemorySystem.obtainedBrick && player.ownedProjectileCounts[ModContent.ProjectileType<GolemSoulEffect>()] == 0)
                 return true;
             else if (player.ownedProjectileCounts[ModContent.ProjectileType<GolemSoulEffect>()] > 0 || MemorySystem.obtainedBrick)
                 return false;
@@ -108,22 +117,36 @@ namespace MultidimensionMod.Items.Souls
 
     public class GolemSoulEffect : ModProjectile
     {
-        public override string Texture => "MultidimensionMod/Projectiles/NoTexture";
+        public int AdvanceSummoning = 0;
+        private Vector2 StartPosition;
+        private Vector2 TargetPosition;
+
+        private const int TravelDuration = 75;
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Projectile.type] = 2;
+        }
 
         public override void SetDefaults()
         {
-            Projectile.width = 2;
-            Projectile.height = 2;
+            Projectile.width = 110;
+            Projectile.height = 118;
             Projectile.friendly = false;
             Projectile.hostile = false;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.timeLeft = 660;
+            Projectile.timeLeft = 360;
         }
 
-        public int AdvanceSummoning = 0;
-        public float ShakeStrength = 0f;
-        public float ShakeFrames = 0f;
+        public override void OnSpawn(IEntitySource source)
+        {
+            Player player = Main.player[Projectile.owner];
+
+            StartPosition = Projectile.Center;
+            TargetPosition = player.Center - new Vector2(0f, 160f);
+        }
+        
+
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -134,40 +157,43 @@ namespace MultidimensionMod.Items.Souls
                 Projectile.Kill();
                 return;
             }
-            float progress = MathHelper.Clamp(AdvanceSummoning / 300f, 0.5f, 1f);
-            if (AdvanceSummoning < 600)
-            {
-
-            }
-            if (AdvanceSummoning >= 60 && AdvanceSummoning < 660)
+            float progress = MathHelper.Clamp(AdvanceSummoning / (float)TravelDuration, 0f, 1f);
+            if (AdvanceSummoning >= 60)
             {
                 if (Main.myPlayer == Projectile.owner)
                 {
-                    modPlayer.SetCameraFocus(Projectile.Center);
+                    modPlayer.SetCameraFocus(TargetPosition);
                 }
             }
-            if (AdvanceSummoning >= 60 && AdvanceSummoning < 600)
-            {
-                if (!ModContent.GetInstance<MDConfig>().ScreenshakeDisable)
-                {
-                    float shakeIntensity = MathHelper.Lerp(0f, 5f, progress);
-
-                    modPlayer.StartScreenShake(shakeIntensity, 2);
-                }
-                if (Main.myPlayer == Projectile.owner)
-                {
-                    modPlayer.SetCameraFocus(Projectile.Center);
-                }
-            }
-
-            if (AdvanceSummoning == 599)
+            if (AdvanceSummoning == 240)
             {
                 if (Main.myPlayer == Projectile.owner)
                 {
-                    SoundEngine.PlaySound(SoundID.NPCDeath64);
-                    Item.NewItem(Projectile.GetSource_FromAI(), Projectile.Center, ModContent.ItemType<QueenBelt>());
+                    Projectile.frame = 1;
+                    SoundEngine.PlaySound(SoundID.NPCHit41);
+                    Item.NewItem(Projectile.GetSource_FromAI(), Projectile.Center, ModContent.ItemType<SunrayBrick>());
                 }
-                MemorySystem.obtainedSlimeBelt2 = true;
+                MemorySystem.obtainedBrick = true;
+            }
+            if (Projectile.timeLeft == 10)
+            {
+                for (int i = 0; i < 20; i++)
+                {
+                    Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, ModContent.Find<ModGore>("MultidimensionMod/GolemSoulGore").Type, Main.rand.Next(1, 2));
+                }
+                SoundEngine.PlaySound(new("MultidimensionMod/Sounds/Custom/TheExplosion"), Projectile.position);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, 0f, 0f, ModContent.ProjectileType<HeDiesNow>(), 0, 0, Main.myPlayer); //He dies now
+            }
+            if (AdvanceSummoning <= TravelDuration)
+            {
+                //Smoothly accelerate and decelerate.
+                float easedProgress = progress * progress * (3f - 2f * progress);
+
+                Projectile.Center = Vector2.Lerp(StartPosition, TargetPosition, easedProgress);
+            }
+            else
+            {
+                Projectile.Center = TargetPosition;
             }
         }
 
@@ -179,6 +205,54 @@ namespace MultidimensionMod.Items.Souls
             {
                 modPlayer.ResetCameraFocus();
             }
+        }
+    }
+
+    internal class HeDiesNow : ModProjectile
+    {
+        public override string Texture => "MultidimensionMod/Projectiles/Ranged/CompletelyOutOfPlaceExplosionGif";
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Projectile.type] = 14;
+        }
+
+        public override void SetDefaults()
+        {
+            Projectile.width = 150;
+            Projectile.height = 150;
+            Projectile.DamageType = DamageClass.Ranged;
+            Projectile.ignoreWater = true;
+            Projectile.tileCollide = false;
+        }
+
+        public override void AI()
+        {
+            if (Projectile.timeLeft > 70)
+                Projectile.timeLeft = 70;
+
+            if (++Projectile.frameCounter >= 5)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= 14)
+                {
+                    Projectile.frame = 0;
+                }
+            }
+        }
+
+        public override bool? CanDamage() => false;
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
+            var effects = Projectile.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            int height = texture.Height / 14;
+            int y = height * Projectile.frame;
+            Rectangle rect = new(0, y, texture.Width, height);
+            Vector2 drawOrigin = new(texture.Width / 2, Projectile.height / 2);
+
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, new Rectangle?(rect), Color.White, Projectile.rotation, drawOrigin, Projectile.scale, effects, 0);
+            return false;
         }
     }
 }

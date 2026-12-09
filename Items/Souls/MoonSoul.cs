@@ -194,7 +194,7 @@ namespace MultidimensionMod.Items.Souls
                         Main.dust[dustID].noGravity = true;
                     }
                 }
-                MemorySystem.obtainedSlimeBelt2 = true;
+                MemorySystem.obtainedHollowStar = true;
             }
         }
 

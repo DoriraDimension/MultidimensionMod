@@ -5080,7 +5080,7 @@ JimmySkull: {
 HollowStar: {
 	DisplayName: Hollow Star
 	Tooltip:
-	    '''
+		'''
 		A dim star completely devoid of light
 		Can be filled with moon metal and essences,
 		to create one of the husk's memories
