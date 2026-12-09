@@ -373,11 +373,6 @@ namespace MultidimensionMod.Common.Globals.NPCs
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<StarvingLarva>(), 25));
             }
 
-            if (NPC.type == NPCID.Corruptor)
-            {
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<RotSpit>(), 25));
-            }
-
             if (NPC.type == NPCID.Drippler)
             {
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Watchers>(), 40));

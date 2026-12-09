@@ -290,6 +290,8 @@ namespace MultidimensionMod.Common.Systems
         public static bool obtainedSlimeBelt2;
         public static bool obtainedBrick;
         public static bool obtainedHollowStar;
+        public static bool obtainedNeuralWaves;
+        public static bool obtainedRotSpit;
 
         public override void OnWorldLoad()
         {
@@ -298,6 +300,8 @@ namespace MultidimensionMod.Common.Systems
             obtainedSlimeBelt = false;
             obtainedSlimeBelt2 = false;
             obtainedHollowStar = false;
+            obtainedNeuralWaves = false;
+            obtainedRotSpit = false;
         }
 
         public override void OnWorldUnload()
@@ -308,6 +312,8 @@ namespace MultidimensionMod.Common.Systems
             obtainedSlimeBelt2 = false;
             obtainedBrick = false;
             obtainedHollowStar = false;
+            obtainedNeuralWaves = false;
+            obtainedRotSpit = false;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -326,6 +332,10 @@ namespace MultidimensionMod.Common.Systems
                 downed.Add("obtainedBrick");
             if (obtainedHollowStar)
                 downed.Add("obtainedHollowStar");
+            if (obtainedNeuralWaves)
+                downed.Add("obtainedNeuralWaves");
+            if (obtainedRotSpit)
+                downed.Add("obtainedRotSpit");
 
             tag["memory"] = downed;
         }
@@ -340,6 +350,8 @@ namespace MultidimensionMod.Common.Systems
             obtainedSlimeBelt2 = downed.Contains("obtainedSlimeBelt2");
             obtainedBrick = downed.Contains("obtainedBrick");
             obtainedHollowStar = downed.Contains("obtainedHollowStar");
+            obtainedNeuralWaves = downed.Contains("obtainedNeuralWaves");
+            obtainedRotSpit = downed.Contains("obtainedRotSpit");
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -351,6 +363,8 @@ namespace MultidimensionMod.Common.Systems
             flags[3] = obtainedSlimeBelt2;
             flags[4] = obtainedBrick;
             flags[5] = obtainedHollowStar;
+            flags[6] = obtainedNeuralWaves;
+            flags[7] = obtainedRotSpit;
             writer.Write(flags);
         }
 
@@ -363,6 +377,8 @@ namespace MultidimensionMod.Common.Systems
             obtainedSlimeBelt2 = flags[3];
             obtainedBrick = flags[4];
             obtainedHollowStar = flags[5];
+            obtainedNeuralWaves = flags[6];
+            obtainedRotSpit = flags[7];
         }
     }
 }

@@ -48,7 +48,7 @@ namespace MultidimensionMod.Items.Souls
 
         public override bool CanUseItem(Player player)
         {
-            if (Synched && !MemorySystem.obtainedHollowStar)
+            if (Synched && !MemorySystem.obtainedHollowStar && player.ownedProjectileCounts[ModContent.ProjectileType<MoonLordSoulEffect>()] > 0)
                 return true;
             else if (player.ownedProjectileCounts[ModContent.ProjectileType<MoonLordSoulEffect>()] > 0 || MemorySystem.obtainedHollowStar)
                 return false;

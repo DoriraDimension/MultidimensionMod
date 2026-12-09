@@ -81,7 +81,7 @@ namespace MultidimensionMod.Items.Souls
 
         public override bool CanUseItem(Player player)
         {
-            if (Synched && !MemorySystem.obtainedSlimeBelt)
+            if (Synched && !MemorySystem.obtainedSlimeBelt && player.ownedProjectileCounts[ModContent.ProjectileType<KingSlimeSoulEffect>()] == 0)
                 return true;
             else if (player.ownedProjectileCounts[ModContent.ProjectileType<KingSlimeSoulEffect>()] > 0 || MemorySystem.obtainedSlimeBelt)
                 return false;

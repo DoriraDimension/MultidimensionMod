@@ -1070,6 +1070,7 @@ BeeSoul: {
 BrainSoul: {
 	DisplayName: Soul of the Brain
 	Tooltip: ""
+	UseTip: Malicious thoughts and memories linger within
 	Lore:
 		'''
 		A soul? This is the cheap excuse of a soul, made to imitate a real one.
@@ -1293,6 +1294,7 @@ WomanSlimeSoul: {
 WormSoul: {
 	DisplayName: Soul of the World Eater
 	Tooltip: ""
+	UseTip: Still contains rotten powers
 	Lore:
 		'''
 		This species of giant worm almost went extinct due to the nature of their metabolism, causing them to suffer eternal hunger.
