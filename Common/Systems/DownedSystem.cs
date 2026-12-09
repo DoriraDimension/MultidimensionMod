@@ -289,6 +289,7 @@ namespace MultidimensionMod.Common.Systems
         public static bool obtainedSlimeBelt;
         public static bool obtainedSlimeBelt2;
         public static bool obtainedBrick;
+        public static bool obtainedHollowStar;
 
         public override void OnWorldLoad()
         {
@@ -296,6 +297,7 @@ namespace MultidimensionMod.Common.Systems
             summonedMoonSword = false;
             obtainedSlimeBelt = false;
             obtainedSlimeBelt2 = false;
+            obtainedHollowStar = false;
         }
 
         public override void OnWorldUnload()
@@ -305,6 +307,7 @@ namespace MultidimensionMod.Common.Systems
             obtainedSlimeBelt = false;
             obtainedSlimeBelt2 = false;
             obtainedBrick = false;
+            obtainedHollowStar = false;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -321,6 +324,8 @@ namespace MultidimensionMod.Common.Systems
                 downed.Add("obtainedSlimeBelt2");
             if (obtainedBrick)
                 downed.Add("obtainedBrick");
+            if (obtainedHollowStar)
+                downed.Add("obtainedHollowStar");
 
             tag["memory"] = downed;
         }
@@ -334,6 +339,7 @@ namespace MultidimensionMod.Common.Systems
             obtainedSlimeBelt = downed.Contains("obtainedSlimeBelt");
             obtainedSlimeBelt2 = downed.Contains("obtainedSlimeBelt2");
             obtainedBrick = downed.Contains("obtainedBrick");
+            obtainedHollowStar = downed.Contains("obtainedHollowStar");
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -344,6 +350,7 @@ namespace MultidimensionMod.Common.Systems
             flags[2] = obtainedSlimeBelt;
             flags[3] = obtainedSlimeBelt2;
             flags[4] = obtainedBrick;
+            flags[5] = obtainedHollowStar;
             writer.Write(flags);
         }
 
@@ -355,6 +362,7 @@ namespace MultidimensionMod.Common.Systems
             obtainedSlimeBelt = flags[2];
             obtainedSlimeBelt2 = flags[3];
             obtainedBrick = flags[4];
+            obtainedHollowStar = flags[5];
         }
     }
 }

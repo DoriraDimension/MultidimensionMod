@@ -1187,6 +1187,7 @@ MetalWormSoul: {
 MoonSoul: {
 	DisplayName: Soul of the Moon Lord
 	Tooltip: ""
+	UseTip: Unknown remnants still linger inside
 	Lore:
 		'''
 		The great deity that the cultist wished to revive, only known under the name Cthulhu, 
@@ -5074,4 +5075,14 @@ FirstAssassinBelt: {
 JimmySkull: {
 	Tooltip: Summons Jimmy the friendly horror monster
 	DisplayName: Skull of Horror
+}
+
+HollowStar: {
+	DisplayName: Hollow Star
+	Tooltip:
+	    '''
+		A dim star completely devoid of light
+		Can be filled with moon metal and essences,
+		to create one of the husk's memories
+		'''
 }

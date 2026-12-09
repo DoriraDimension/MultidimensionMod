@@ -565,6 +565,98 @@ namespace MultidimensionMod.Common.Globals.Items
             }
             #endregion
 
+            #region Moon Lord hollow star crafts
+            Recipe meow = Recipe.Create(ItemID.Meowmere);
+            meow.AddIngredient(ModContent.ItemType<HollowStar>());
+            meow.AddIngredient(ModContent.ItemType<PaleMatter>(), 10);
+            meow.AddIngredient(ItemID.IntenseRainbowDye);
+            meow.AddIngredient(ItemID.FragmentSolar, 5);
+            meow.AddIngredient(ItemID.LunarBar, 10);
+            meow.AddTile(TileID.LunarCraftingStation);
+            meow.Register();
+
+            Recipe terr = Recipe.Create(ItemID.Terrarian);
+            terr.AddIngredient(ModContent.ItemType<HollowStar>());
+            terr.AddRecipeGroup(EvilSample, 20);
+            terr.AddIngredient(ItemID.WhiteString);
+            terr.AddIngredient(ItemID.FragmentSolar, 5);
+            terr.AddIngredient(ItemID.LunarBar, 10);
+            terr.AddTile(TileID.LunarCraftingStation);
+            terr.Register();
+
+            Recipe swrath = Recipe.Create(ItemID.StarWrath);
+            swrath.AddIngredient(ModContent.ItemType<HollowStar>());
+            swrath.AddIngredient(ItemID.FallenStar, 20);
+            swrath.AddIngredient(ItemID.HallowedBar, 30);
+            swrath.AddIngredient(ItemID.FragmentSolar, 5);
+            swrath.AddIngredient(ItemID.LunarBar, 10);
+            swrath.AddTile(TileID.LunarCraftingStation);
+            swrath.Register();
+
+            Recipe sdmg = Recipe.Create(ItemID.SDMG);
+            sdmg.AddIngredient(ModContent.ItemType<HollowStar>());
+            sdmg.AddIngredient(ItemID.MartianConduitPlating, 35);
+            sdmg.AddIngredient(ItemID.IllegalGunParts, 5);
+            sdmg.AddIngredient(ItemID.FragmentVortex, 5);
+            sdmg.AddIngredient(ItemID.LunarBar, 10);
+            sdmg.AddTile(TileID.LunarCraftingStation);
+            sdmg.Register();
+
+            Recipe celeb = Recipe.Create(ItemID.Celeb2);
+            celeb.AddIngredient(ModContent.ItemType<HollowStar>());
+            celeb.AddIngredient(ItemID.MiniNukeI, 300);
+            celeb.AddIngredient(ModContent.ItemType<TidalQuartz>(), 15);
+            celeb.AddIngredient(ItemID.FragmentVortex, 5);
+            celeb.AddIngredient(ItemID.LunarBar, 10);
+            celeb.AddTile(TileID.LunarCraftingStation);
+            celeb.Register();
+
+            Recipe prism = Recipe.Create(ItemID.LastPrism);
+            prism.AddIngredient(ModContent.ItemType<HollowStar>());
+            prism.AddIngredient(ItemID.Lens, 20);
+            prism.AddIngredient(ModContent.ItemType<Iridul>(), 15);
+            prism.AddIngredient(ItemID.FragmentNebula, 5);
+            prism.AddIngredient(ItemID.LunarBar, 10);
+            prism.AddTile(TileID.LunarCraftingStation);
+            prism.Register();
+
+            Recipe lFlare = Recipe.Create(ItemID.LunarFlareBook);
+            lFlare.AddIngredient(ModContent.ItemType<HollowStar>());
+            lFlare.AddIngredient(ItemID.SpellTome);
+            lFlare.AddIngredient(ItemID.Ectoplasm, 10);
+            lFlare.AddIngredient(ItemID.FragmentNebula, 5);
+            lFlare.AddIngredient(ItemID.LunarBar, 10);
+            lFlare.AddTile(TileID.LunarCraftingStation);
+            lFlare.Register();
+
+            Recipe RCStaff = Recipe.Create(ItemID.RainbowCrystalStaff);
+            RCStaff.AddIngredient(ModContent.ItemType<HollowStar>());
+            RCStaff.AddIngredient(ModContent.ItemType<Prismatine>(), 10);
+            RCStaff.AddIngredient(ItemID.CrystalShard, 50);
+            RCStaff.AddIngredient(ItemID.FragmentStardust, 5);
+            RCStaff.AddIngredient(ItemID.LunarBar, 10);
+            RCStaff.AddTile(TileID.LunarCraftingStation);
+            RCStaff.Register();
+
+            Recipe portalStaff = Recipe.Create(ItemID.MoonlordTurretStaff);
+            portalStaff.AddIngredient(ModContent.ItemType<HollowStar>());
+            portalStaff.AddIngredient(ModContent.ItemType<CerebroAlloy>(), 15);
+            portalStaff.AddIngredient(ItemID.Nanites, 200);
+            portalStaff.AddIngredient(ItemID.FragmentStardust, 5);
+            portalStaff.AddIngredient(ItemID.LunarBar, 10);
+            portalStaff.AddTile(TileID.LunarCraftingStation);
+            portalStaff.Register();
+
+            /*Recipe poss = Recipe.Create(ItemID.Possession);
+            poss.AddIngredient(ModContent.ItemType<HollowStar>());
+            poss.AddIngredient(ModContent.ItemType<CerebroAlloy>(), 15);
+            poss.AddIngredient(ItemID.Nanites, 200);
+            poss.AddIngredient(ItemID.FragmentStardust, 5);
+            poss.AddIngredient(ItemID.LunarBar, 10);
+            poss.AddTile(TileID.LunarCraftingStation);
+            poss.Register();*/
+            #endregion
+
             #region Alchemical Mushroom potion recipes
             Recipe ammo = Recipe.Create(ItemID.AmmoReservationPotion, 3);
 			ammo.AddIngredient(ItemID.BottledWater);

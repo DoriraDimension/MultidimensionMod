@@ -1,9 +1,13 @@
 ﻿using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MultidimensionMod.Base;
+using MultidimensionMod.Common.Players;
 using MultidimensionMod.Common.Systems;
+using MultidimensionMod.Items.Accessories;
 using MultidimensionMod.Rarities;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -76,8 +80,10 @@ namespace MultidimensionMod.Items.Souls
 
         public override bool CanUseItem(Player player)
         {
-            if (Synched)
+            if (Synched && !MemorySystem.obtainedBrick)
                 return true;
+            else if (player.ownedProjectileCounts[ModContent.ProjectileType<GolemSoulEffect>()] > 0 || MemorySystem.obtainedBrick)
+                return false;
             else
                 return false;
         }
@@ -98,5 +104,81 @@ namespace MultidimensionMod.Items.Souls
         public override string SynchingDialogue3 => Language.GetTextValue("Mods.MultidimensionMod.NPCs.Dialogue.Cultissima.GolemSoulRead3");
 
         public override string SynchingEndDialogue => Language.GetTextValue("Mods.MultidimensionMod.NPCs.Dialogue.Cultissima.GolemSoulReadDone");
+    }
+
+    public class GolemSoulEffect : ModProjectile
+    {
+        public override string Texture => "MultidimensionMod/Projectiles/NoTexture";
+
+        public override void SetDefaults()
+        {
+            Projectile.width = 2;
+            Projectile.height = 2;
+            Projectile.friendly = false;
+            Projectile.hostile = false;
+            Projectile.tileCollide = false;
+            Projectile.ignoreWater = true;
+            Projectile.timeLeft = 660;
+        }
+
+        public int AdvanceSummoning = 0;
+        public float ShakeStrength = 0f;
+        public float ShakeFrames = 0f;
+        public override void AI()
+        {
+            Player player = Main.player[Projectile.owner];
+            MDPlayer modPlayer = player.GetModPlayer<MDPlayer>();
+            AdvanceSummoning++;
+            if (!player.active || player.dead)
+            {
+                Projectile.Kill();
+                return;
+            }
+            float progress = MathHelper.Clamp(AdvanceSummoning / 300f, 0.5f, 1f);
+            if (AdvanceSummoning < 600)
+            {
+
+            }
+            if (AdvanceSummoning >= 60 && AdvanceSummoning < 660)
+            {
+                if (Main.myPlayer == Projectile.owner)
+                {
+                    modPlayer.SetCameraFocus(Projectile.Center);
+                }
+            }
+            if (AdvanceSummoning >= 60 && AdvanceSummoning < 600)
+            {
+                if (!ModContent.GetInstance<MDConfig>().ScreenshakeDisable)
+                {
+                    float shakeIntensity = MathHelper.Lerp(0f, 5f, progress);
+
+                    modPlayer.StartScreenShake(shakeIntensity, 2);
+                }
+                if (Main.myPlayer == Projectile.owner)
+                {
+                    modPlayer.SetCameraFocus(Projectile.Center);
+                }
+            }
+
+            if (AdvanceSummoning == 599)
+            {
+                if (Main.myPlayer == Projectile.owner)
+                {
+                    SoundEngine.PlaySound(SoundID.NPCDeath64);
+                    Item.NewItem(Projectile.GetSource_FromAI(), Projectile.Center, ModContent.ItemType<QueenBelt>());
+                }
+                MemorySystem.obtainedSlimeBelt2 = true;
+            }
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            Player player = Main.player[Projectile.owner];
+            MDPlayer modPlayer = player.GetModPlayer<MDPlayer>();
+            if (Main.myPlayer == Projectile.owner)
+            {
+                modPlayer.ResetCameraFocus();
+            }
+        }
     }
 }
