@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
+using Mono.Cecil;
 using MultidimensionMod.Base;
 using MultidimensionMod.Common.Players;
 using MultidimensionMod.Items.Weapons.Typeless;
@@ -24,6 +25,8 @@ namespace MultidimensionMod.Common.Globals.Projectiles
         public bool IsNecklaceEmpowered = false;
         public bool IsDart = false;
         public int DartItemType;
+        public bool UsedWeaponIsGun = false;
+        public bool bullet;
 
         public override void OnSpawn(Projectile projectile, IEntitySource source)
         {
@@ -45,6 +48,18 @@ namespace MultidimensionMod.Common.Globals.Projectiles
                     DartItemType = ammoSource.AmmoItemIdUsed;
                 }
             }
+            if (source is EntitySource_ItemUse_WithAmmo bullet)
+            {
+                if (bullet.Item.useAmmo == AmmoID.Bullet)
+                {
+                    UsedWeaponIsGun = true;
+                }
+            }
+            //Increase bullet and arrow velocity by 25%
+            if (player.GetModPlayer<MDPlayer>().WarBrain && (projectile.arrow || projectile.AL().bullet))
+            {
+                projectile.velocity *= 1.25f;
+            }
             base.OnSpawn(projectile, source);
         }
 
@@ -54,6 +69,14 @@ namespace MultidimensionMod.Common.Globals.Projectiles
                  || entity.type == ProjectileID.CrystalDart || entity.type == ModContent.ProjectileType<StoneDartProj>() || entity.type == ModContent.ProjectileType<StarfeatherDartProj>())
             {
                 entity.AL().IsDart = true;
+            }
+            if (entity.type == ProjectileID.Bullet || entity.type == ProjectileID.SilverBullet || entity.type == ProjectileID.MeteorShot
+                 || entity.type == ProjectileID.PartyBullet || entity.type == ProjectileID.CursedBullet || entity.type == ProjectileID.IchorBullet
+                  || entity.type == ProjectileID.CrystalBullet || entity.type == ProjectileID.NanoBullet || entity.type == ProjectileID.ExplosiveBullet
+                   || entity.type == ProjectileID.BulletHighVelocity || entity.type == ProjectileID.VenomBullet || entity.type == ProjectileID.GoldenBullet
+                    || entity.type == ProjectileID.ChlorophyteBullet || entity.type == ProjectileID.MoonlordBullet)
+            {
+                entity.AL().bullet = true;
             }
         }
 
@@ -137,6 +160,7 @@ namespace MultidimensionMod.Common.Globals.Projectiles
         public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
         {
             Player player = Main.player[projectile.owner];
+            float distanceToPlayer = Vector2.Distance(target.Center, player.Center);
             if (IsNecklaceEmpowered && projectile.DamageType == DamageClass.Magic)
             {
                 modifiers.FinalDamage *= 2f;
@@ -150,6 +174,24 @@ namespace MultidimensionMod.Common.Globals.Projectiles
                 {
                     modifiers.FinalDamage *= (int)(double)1.10f;
                 }
+            }
+            Item heldItem = player.HeldItem;
+            if (player.GetModPlayer<MDPlayer>().FarLens && UsedWeaponIsGun)
+            {
+                if (distanceToPlayer > 800)
+                {
+                    modifiers.CritDamage *= 1.10f;
+                }
+            }
+        }
+
+        public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            Player player = Main.player[projectile.owner];
+            float distanceToPlayer = Vector2.Distance(target.Center, player.Center);
+            if (player.GetModPlayer<MDPlayer>().FarLens && UsedWeaponIsGun && distanceToPlayer > 800)
+            {
+                target.AddBuff(BuffID.CursedInferno, 300);
             }
         }
 

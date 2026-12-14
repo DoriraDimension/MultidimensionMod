@@ -7,6 +7,7 @@ using Terraria.GameContent.Creative;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria.Localization;
+using MultidimensionMod.Tiles.Furniture.Stations;
 
 namespace MultidimensionMod.Items.Accessories
 {
@@ -58,7 +59,8 @@ namespace MultidimensionMod.Items.Accessories
 			.AddIngredient(ModContent.ItemType<ManaInfusedSandstone>(), 5)
 			.AddIngredient(ItemID.Granite, 13)
 			.AddIngredient(ItemID.Marble, 13)
-			.AddTile(TileID.Anvils)
+            .AddIngredient(ModContent.ItemType<Dimensium>(), 10)
+            .AddTile(ModContent.TileType<DimensionalForge>())
 			.Register();
 		}
 	}

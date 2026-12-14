@@ -166,6 +166,8 @@ namespace MultidimensionMod.Common.Players
         public float ScreenShakeIntensity;
         public int ScreenShakeTime;
         #endregion
+        public bool FarLens = false;
+        public bool WarBrain = false;
 
         public override void ResetEffects()
         {
@@ -230,6 +232,8 @@ namespace MultidimensionMod.Common.Players
             Frocket = false;
             GABoots = false;
             HoneyHealthy = false;
+            FarLens = false;
+            WarBrain = false;
         }
         public override void UpdateDead()
         {
@@ -1490,10 +1494,6 @@ namespace MultidimensionMod.Common.Players
             else if (item.type == ItemID.Mushroom && HoneyHealthy)
             {
                 healValue = 100; //Makes Mushrooms heal more HP when the Honey Mushroom accessory is equipped
-            }
-            else
-            {
-                healValue = 15;
             }
             if (CrippledHealing)
             {

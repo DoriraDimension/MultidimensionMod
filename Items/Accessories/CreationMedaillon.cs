@@ -4,6 +4,8 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MultidimensionMod.Common.Players;
 using MultidimensionMod.Dusts;
+using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
@@ -60,7 +62,8 @@ namespace MultidimensionMod.Items.Accessories
 			.AddIngredient(ModContent.ItemType<AstralTitansEyeJewel>())
 			.AddIngredient(ModContent.ItemType<DivineStarBlessing>())
 			.AddIngredient(ItemID.LunarBar, 10)
-			.AddTile(TileID.LunarCraftingStation)
+            .AddIngredient(ModContent.ItemType<Dimensium2>(), 10)
+			.AddTile(ModContent.TileType<DimensionalForge>())
 			.Register();
 		}
 

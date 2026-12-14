@@ -1,12 +1,14 @@
-﻿using MultidimensionMod.Projectiles.Ranged;
+﻿using System;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Projectiles.Ranged;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 
 namespace MultidimensionMod.Items.Weapons.Ranged.Others
 {
@@ -48,7 +50,8 @@ namespace MultidimensionMod.Items.Weapons.Ranged.Others
             CreateRecipe()
             .AddIngredient(ItemID.HallowedBar, 15)
             .AddIngredient(ItemID.SoulofSight, 8)
-            .AddTile(TileID.MythrilAnvil)
+            .AddIngredient(ModContent.ItemType<Dimensium2>(), 7)
+            .AddTile(ModContent.TileType<DimensionalForge>())
             .Register();
         }
 

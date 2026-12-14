@@ -34,6 +34,8 @@ namespace MultidimensionMod.Common.Systems
                  "A smile at night",
                  "Now with less structure consumption",
                  "That was rather... chaotic"
+                 "Also try Ancients Awakened!"
+                 "Also try Ancients Awakened Classic!
             };
 
             Main.instance.Window.Title = $"Awakened Light: {titles[Main.rand.Next(titles.Length)]}";

@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MultidimensionMod.Items.Materials;
 using MultidimensionMod.Projectiles.Ranged;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
@@ -56,7 +58,8 @@ namespace MultidimensionMod.Items.Weapons.Ranged.Guns
 			CreateRecipe()
 			.AddIngredient(ModContent.ItemType<SnipeWorm>())
 			.AddIngredient(ItemID.SoulofMight, 12)
-			.AddTile(TileID.MythrilAnvil)
+            .AddIngredient(ModContent.ItemType<Dimensium2>(), 7)
+            .AddTile(ModContent.TileType<DimensionalForge>())
 			.Register();
 		}
 

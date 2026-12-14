@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MultidimensionMod.Items.Materials;
 using MultidimensionMod.Projectiles.Ranged;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
@@ -55,7 +57,8 @@ namespace MultidimensionMod.Items.Weapons.Ranged.RocketLaunchers
 			CreateRecipe()
 			.AddIngredient(ItemID.HallowedBar, 13)
 			.AddIngredient(ItemID.SoulofFright, 6)
-			.AddTile(TileID.MythrilAnvil)
+            .AddIngredient(ModContent.ItemType<Dimensium2>(), 7)
+            .AddTile(ModContent.TileType<DimensionalForge>())
 			.Register();
 		}
 

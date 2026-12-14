@@ -569,7 +569,7 @@ Dimensium: {
 	DisplayName: Dimensium
 	Tooltip:
 		'''
-		Used as fuel for most Dimensional Forge item recipes
+		Used as fuel for most Scelestech Forge item recipes
 		Can be used as currency for certain shops
 		'''
 	Lore:
@@ -1177,6 +1177,7 @@ KingSlimeSoul: {
 MetalWormSoul: {
 	DisplayName: Core of the Destroyer
 	Tooltip: ""
+	UseTip: Blueprints for powerful energy conversion equipment linger inside
 	Lore:
 		'''
 		A long forgotten mech in shape of a worm that was lying dormant for years deep underground,
@@ -1215,6 +1216,7 @@ PlantSoul: {
 PrimeSoul: {
 	DisplayName: Core of Skeletron Prime
 	Tooltip: ""
+	UseTip: A mighty will of destruction lingers inside
 	Lore:
 		'''
 		A long forgotten mech in shape of a curse that was lying dormant for years, 
@@ -1255,6 +1257,7 @@ SmileySoulshard: {
 TwinSoul: {
 	DisplayName: Core of the Twins
 	Tooltip: ""
+	UseTip: Strong farsight lingers inside
 	Lore:
 		'''
 		A long forgotten pair of mechs in shape of two eyes that were lying dormant for years, 
@@ -5086,5 +5089,59 @@ HollowStar: {
 		A dim star completely devoid of light
 		Can be filled with moon metal and essences,
 		to create one of the husk's memories
+		'''
+}
+
+FarsightLens: {
+	DisplayName: Farsight Lens
+	Tooltip:
+		'''
+		Shooting with bullet using guns and hitting enemies beyond a certain distance pierces armor
+		and causes them to erupt into cursed flames
+		Critical hits on critical distance are 10% stronger
+		'''
+}
+
+FarsightScope: {
+	DisplayName: Farsight Scope
+	Tooltip:
+		'''
+		Increases view range for guns (Right click to zoom out)
+		10% increased ranged damage and critical strike chance
+		Enemies are less likely to target you
+		Shooting with bullet using guns and hitting enemies beyond a certain distance pierces armor
+		and causes them to erupt into cursed flames
+		Critical hits on critical distance are 10% stronger
+		'''
+}
+
+WarmachineBrain: {
+	DisplayName: Warmachine's Brain
+	Tooltip:
+		'''
+		Increases melee speed by 10%
+		Increases arrow and bullet velocity by 25%
+		Decreases mana usage by 10%
+		Increases maximum number of sentries by 1
+		'A mastermind for everything destructive'
+		'''
+}
+
+Dimensium2: {
+	DisplayName: Refined Dimensium
+	Tooltip: Used as fuel for advanced Scelestech Forge item recipes
+	Lore:
+		'''
+		This piece of condensed crystalized dimensional energy is more volatile than its light blue counterpart.
+		While this type of energy can be encountered naturally, it is very rare, even rarer in crystaline form.
+		'''
+}
+
+MineralFuelConverter: {
+	DisplayName: Mineral Fuel Converter
+	Tooltip:
+		'''
+		A foreign mechanism that is capable of pressurizing and condensing minerals
+		Insert 3 Dimensium to refine it to a higher form
 		'''
 }

@@ -292,6 +292,9 @@ namespace MultidimensionMod.Common.Systems
         public static bool obtainedHollowStar;
         public static bool obtainedNeuralWaves;
         public static bool obtainedRotSpit;
+        public static bool obtainedMechLens;
+        public static bool obtainedMechBrain;
+        public static bool obtainedMechConverter;
 
         public override void OnWorldLoad()
         {
@@ -302,6 +305,9 @@ namespace MultidimensionMod.Common.Systems
             obtainedHollowStar = false;
             obtainedNeuralWaves = false;
             obtainedRotSpit = false;
+            obtainedMechLens = false;
+            obtainedMechBrain = false;
+            obtainedMechConverter = false;
         }
 
         public override void OnWorldUnload()
@@ -314,6 +320,9 @@ namespace MultidimensionMod.Common.Systems
             obtainedHollowStar = false;
             obtainedNeuralWaves = false;
             obtainedRotSpit = false;
+            obtainedMechLens = false;
+            obtainedMechBrain = false;
+            obtainedMechConverter = false;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -336,6 +345,12 @@ namespace MultidimensionMod.Common.Systems
                 downed.Add("obtainedNeuralWaves");
             if (obtainedRotSpit)
                 downed.Add("obtainedRotSpit");
+            if (obtainedMechLens)
+                downed.Add("obtainedMechLens");
+            if (obtainedMechBrain)
+                downed.Add("obtainedMechBrain");
+            if (obtainedMechConverter)
+                downed.Add("obtainedMechConverter");
 
             tag["memory"] = downed;
         }
@@ -352,6 +367,9 @@ namespace MultidimensionMod.Common.Systems
             obtainedHollowStar = downed.Contains("obtainedHollowStar");
             obtainedNeuralWaves = downed.Contains("obtainedNeuralWaves");
             obtainedRotSpit = downed.Contains("obtainedRotSpit");
+            obtainedMechLens = downed.Contains("obtainedMechLens");
+            obtainedMechBrain = downed.Contains("obtainedMechBrain");
+            obtainedMechConverter = downed.Contains("obtainedMechConverter");
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -366,6 +384,11 @@ namespace MultidimensionMod.Common.Systems
             flags[6] = obtainedNeuralWaves;
             flags[7] = obtainedRotSpit;
             writer.Write(flags);
+
+            var flags2 = new BitsByte();
+            flags2[0] = obtainedMechLens;
+            flags2[1] = obtainedMechBrain;
+            flags2[2] = obtainedMechConverter;
         }
 
         public override void NetReceive(BinaryReader reader)
@@ -379,6 +402,11 @@ namespace MultidimensionMod.Common.Systems
             obtainedHollowStar = flags[5];
             obtainedNeuralWaves = flags[6];
             obtainedRotSpit = flags[7];
+
+            BitsByte flags2 = reader.ReadByte();
+            obtainedMechLens = flags2[0];
+            obtainedMechBrain = flags2[1];
+            obtainedMechConverter = flags2[2];
         }
     }
 }

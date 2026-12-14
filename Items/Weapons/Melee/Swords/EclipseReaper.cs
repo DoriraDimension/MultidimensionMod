@@ -75,7 +75,7 @@ namespace MultidimensionMod.Items.Weapons.Melee.Swords
 			.AddIngredient(ItemID.Ectoplasm, 6)
 			.AddIngredient(ModContent.ItemType<Prismatine>(), 2)
 			.AddIngredient(ModContent.ItemType<Blight2>())
-			.AddIngredient(ModContent.ItemType<Dimensium>(), 17)
+			.AddIngredient(ModContent.ItemType<Dimensium2>(), 9)
             .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && ModContent.GetInstance<DimensionalForgeTileEntity>().IsEquippedWithMadnessDrive)
             .AddTile(ModContent.TileType<DimensionalForge>())
 			.Register();

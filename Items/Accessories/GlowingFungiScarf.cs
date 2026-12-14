@@ -7,6 +7,7 @@ using MultidimensionMod.Common.Players;
 using MultidimensionMod.Items.Materials;
 using MultidimensionMod.Projectiles;
 using MultidimensionMod.Projectiles.Summon.Minions;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -66,7 +67,8 @@ namespace MultidimensionMod.Items.Accessories
 			.AddIngredient(ModContent.ItemType<GlowingMushmatter>(), 12)
             .AddIngredient(ItemID.SoulofLight, 10)
             .AddIngredient(ItemID.SoulofMight, 7)
-			.AddTile(TileID.MythrilAnvil)
+            .AddIngredient(ModContent.ItemType<Dimensium2>(), 5)
+            .AddTile(ModContent.TileType<DimensionalForge>())
 			.Register();
 		}
 	}

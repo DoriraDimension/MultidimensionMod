@@ -1,10 +1,12 @@
-using MultidimensionMod.Projectiles.Magic;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Projectiles.Magic;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Weapons.Magic.Others
 {
@@ -67,7 +69,8 @@ namespace MultidimensionMod.Items.Weapons.Magic.Others
             .AddIngredient(ItemID.FragmentVortex, 3)
             .AddIngredient(ItemID.FragmentNebula, 3)
             .AddIngredient(ItemID.FragmentStardust, 3)
-            .AddTile(TileID.LunarCraftingStation)
+            .AddIngredient(ModContent.ItemType<Dimensium2>(), 15)
+            .AddTile(ModContent.TileType<DimensionalForge>())
             .Register();
         }
     }
