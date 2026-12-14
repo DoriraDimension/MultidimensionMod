@@ -295,6 +295,7 @@ namespace MultidimensionMod.Common.Systems
         public static bool obtainedMechLens;
         public static bool obtainedMechBrain;
         public static bool obtainedMechConverter;
+        public static bool obtainedGodWater;
 
         public override void OnWorldLoad()
         {
@@ -308,6 +309,7 @@ namespace MultidimensionMod.Common.Systems
             obtainedMechLens = false;
             obtainedMechBrain = false;
             obtainedMechConverter = false;
+            obtainedGodWater = false;
         }
 
         public override void OnWorldUnload()
@@ -323,6 +325,7 @@ namespace MultidimensionMod.Common.Systems
             obtainedMechLens = false;
             obtainedMechBrain = false;
             obtainedMechConverter = false;
+            obtainedGodWater = false;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -351,6 +354,8 @@ namespace MultidimensionMod.Common.Systems
                 downed.Add("obtainedMechBrain");
             if (obtainedMechConverter)
                 downed.Add("obtainedMechConverter");
+            if (obtainedGodWater)
+                downed.Add("obtainedGodWater");
 
             tag["memory"] = downed;
         }
@@ -370,6 +375,7 @@ namespace MultidimensionMod.Common.Systems
             obtainedMechLens = downed.Contains("obtainedMechLens");
             obtainedMechBrain = downed.Contains("obtainedMechBrain");
             obtainedMechConverter = downed.Contains("obtainedMechConverter");
+            obtainedGodWater = downed.Contains("obtainedGodWater");
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -389,6 +395,7 @@ namespace MultidimensionMod.Common.Systems
             flags2[0] = obtainedMechLens;
             flags2[1] = obtainedMechBrain;
             flags2[2] = obtainedMechConverter;
+            flags2[3] = obtainedGodWater;
         }
 
         public override void NetReceive(BinaryReader reader)
@@ -407,6 +414,7 @@ namespace MultidimensionMod.Common.Systems
             obtainedMechLens = flags2[0];
             obtainedMechBrain = flags2[1];
             obtainedMechConverter = flags2[2];
+            obtainedGodWater = flags2[3];
         }
     }
 }

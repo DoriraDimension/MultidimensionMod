@@ -233,6 +233,28 @@ namespace MultidimensionMod.Common.Globals.Items
             }     
         }
 
+        public override void UseAnimation(Item item, Player player)
+        {
+            if (player.GetModPlayer<MDPlayer>().GodWater && item.DamageType == DamageClass.Magic)
+            {
+                int damage = 60;
+                if (player.ownedProjectileCounts[ModContent.ProjectileType<WaterPulse>()] < 1 && player.GetModPlayer<MDPlayer>().GodWaterCooldown == 0)
+                {
+                    Projectile.NewProjectile(player.GetSource_Accessory(new Item(ModContent.ItemType<GodsWaters>())), player.Center, new Vector2(0, 0), ModContent.ProjectileType<WaterPulse>(), damage, 0f, player.whoAmI);
+                    player.GetModPlayer<MDPlayer>().GodWaterCooldown = 60;
+                }
+            }
+            if (player.GetModPlayer<MDPlayer>().Duaten && item.DamageType == DamageClass.Magic)
+            {
+                int damage = 85;
+                if (player.ownedProjectileCounts[ModContent.ProjectileType<SoulWaterPulse>()] < 1 && player.GetModPlayer<MDPlayer>().GodWaterCooldown == 0)
+                {
+                    Projectile.NewProjectile(player.GetSource_Accessory(new Item(ModContent.ItemType<DuatenAmulet>())), player.Center, new Vector2(0, 0), ModContent.ProjectileType<SoulWaterPulse>(), damage, 0f, player.whoAmI);
+                    player.GetModPlayer<MDPlayer>().GodWaterCooldown = 60;
+                }
+            }
+        }
+
         public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
         {
             //Adds Awakened Light herbs to the Herb Bag loot pool

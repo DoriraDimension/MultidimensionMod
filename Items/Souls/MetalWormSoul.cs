@@ -183,7 +183,7 @@ namespace MultidimensionMod.Items.Souls
             {
                 if (Main.myPlayer == Projectile.owner)
                 {
-                    SoundEngine.PlaySound(SoundID.NPCDeath64);
+                    SoundEngine.PlaySound(SoundID.Item14);
                     Item.NewItem(Projectile.GetSource_FromAI(), Projectile.Center, ModContent.ItemType<MineralFuelConverter>());
                     for (int m = 0; m < 30; m++)
                     {

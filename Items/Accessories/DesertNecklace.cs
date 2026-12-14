@@ -51,7 +51,6 @@ namespace MultidimensionMod.Items.Accessories
 			if (player.ZoneDesert)
 			{
 				player.GetDamage(DamageClass.Generic) += 0.04f;
-				player.GetCritChance(DamageClass.Generic) += 4;
 			}
 			player.GetModPlayer<MDPlayer>().DesertNeck = true;
 		}

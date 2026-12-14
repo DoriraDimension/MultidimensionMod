@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Mono.Cecil;
 using MultidimensionMod.Base;
 using MultidimensionMod.Common.Players;
+using MultidimensionMod.Items.Accessories;
 using MultidimensionMod.Items.Weapons.Typeless;
 using MultidimensionMod.NPCs.TownNPCs;
 using MultidimensionMod.Projectiles.Magic;
@@ -15,6 +16,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace MultidimensionMod.Common.Globals.Projectiles
 {
@@ -192,6 +194,11 @@ namespace MultidimensionMod.Common.Globals.Projectiles
             if (player.GetModPlayer<MDPlayer>().FarLens && UsedWeaponIsGun && distanceToPlayer > 800)
             {
                 target.AddBuff(BuffID.CursedInferno, 300);
+            }
+            int damage = 60;
+            if (player.GetModPlayer<MDPlayer>().Duaten && projectile.DamageType == DamageClass.Magic && IsNecklaceEmpowered)
+            {
+                Projectile.NewProjectile(player.GetSource_Accessory(new Item(ModContent.ItemType<DuatenAmulet>())), projectile.Center, new Vector2(0, 0), ModContent.ProjectileType<SeethingWaterPulse>(), damage, 0f, player.whoAmI);
             }
         }
 

@@ -24,7 +24,7 @@ namespace MultidimensionMod.Projectiles.Melee.Yoyos
             Projectile.width = 18;
             Projectile.height = 18;
             Projectile.friendly = true;
-            Projectile.DamageType = DamageClass.Magic;
+            Projectile.DamageType = DamageClass.Melee;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = true;
             Projectile.hide = false;

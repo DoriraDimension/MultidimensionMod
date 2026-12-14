@@ -1228,6 +1228,7 @@ PrimeSoul: {
 SkeletonSoul: {
 	DisplayName: Soul of Skeletron
 	Tooltip: ""
+	UseTip: Use to extract something pure and untouched
 	Lore:
 		'''
 		A curse, Skeletron was nothing more than the offshoot of an old curse.
@@ -5143,5 +5144,34 @@ MineralFuelConverter: {
 		'''
 		A foreign mechanism that is capable of pressurizing and condensing minerals
 		Insert 3 Dimensium to refine it to a higher form
+		'''
+}
+
+DuatenAmulet: {
+	DisplayName: Duaten Amulet
+	Tooltip:
+		'''
+		Increases all damage by 4% when in the Desert.
+		Hitting enemies with magic projectiles accumulates soulflame
+		Accumulation has a 1 second cooldown
+		When soulflame is at maximum capacity the next magic hit will be 100% stronger, cost no mana and unleash a seething water pulse
+		Using magic weapons causes soulwater pulses to erupt out of the caster
+		'''
+	Lore:
+		'''
+		A necklace of a sun deity that now houses a gem filled with the holiest of waters.
+		It represents not only the spirit sun, but also the duaten river from the great sand sea of Amunnkhamun.
+		The appearance of the spirit sun in Veteravit was always seen as an omen of distaster, as its alleged true home is the sea sand.
+		'''
+}
+
+GodsWaters: {
+	DisplayName: God's Waters
+	Tooltip: Using magic weapons causes water pulses to erupt out of the caster
+	Lore:
+		'''
+		This old artifact was once revered by many as holy water purified by the gods.
+		It was used in burial rituals many decades ago, before curses consumed the dungeon.
+		Maybe the belief holds true, since even in the clutches of great curses, the water never lost its purity.
 		'''
 }

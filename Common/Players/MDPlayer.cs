@@ -168,6 +168,9 @@ namespace MultidimensionMod.Common.Players
         #endregion
         public bool FarLens = false;
         public bool WarBrain = false;
+        public bool GodWater = false;
+        public int GodWaterCooldown;
+        public bool Duaten = false;
 
         public override void ResetEffects()
         {
@@ -234,6 +237,7 @@ namespace MultidimensionMod.Common.Players
             HoneyHealthy = false;
             FarLens = false;
             WarBrain = false;
+            GodWater = false;
         }
         public override void UpdateDead()
         {
@@ -574,6 +578,14 @@ namespace MultidimensionMod.Common.Players
             if (FairyAdd)
             {
                 WasFastRunning = Math.Abs(Player.velocity.X) >= Player.accRunSpeed * 1.8f;
+            }
+            if (GodWater || Duaten)
+            {
+                GodWaterCooldown--;
+                if (GodWaterCooldown < 0)
+                {
+                    GodWaterCooldown = 0;
+                }
             }
         }
 
