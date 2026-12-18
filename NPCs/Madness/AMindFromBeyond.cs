@@ -22,6 +22,7 @@ using MultidimensionMod.Common.Globals;
 
 namespace MultidimensionMod.NPCs.Madness
 {
+    [AutoloadBossHead]
     public class AMindFromBeyond : ModNPC
     {
         private static Asset<Texture2D> segmentTexture;

@@ -1,13 +1,15 @@
-﻿using MultidimensionMod.Buffs.Minions;
-using MultidimensionMod.Projectiles.Summon.Minions;
-using Microsoft.Xna.Framework;
-using Terraria;
-using Terraria.ID;
-using Terraria.DataStructures;
-using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
+﻿using Microsoft.Xna.Framework;
+using MultidimensionMod.Buffs.Minions;
 using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Projectiles.Summon.Minions;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using MultidimensionMod.Tiles.Furniture.VoidMatter;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Weapons.Summon.Minions
 {
@@ -56,7 +58,9 @@ namespace MultidimensionMod.Items.Weapons.Summon.Minions
         {
             CreateRecipe()
                 .AddIngredient(ModContent.ItemType<PaleMatter>(), 5)
-                .AddTile(ModContent.TileType<EmptyKingsFabricatorPlaced>())
+                .AddIngredient(ModContent.ItemType<Dimensium>(), 3)
+            .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.DarkMatterDriveCondition"), () => RememberAnalysis.AnalysedDarkMatterDrive && DimensionalForgeTileEntity.HasDarkMatterDrive())
+            .AddTile(ModContent.TileType<DimensionalForge>())
                 .Register();
         }
     }

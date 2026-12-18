@@ -10,6 +10,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Weapons.Melee.Swords
@@ -138,9 +139,10 @@ namespace MultidimensionMod.Items.Weapons.Melee.Swords
 			.AddIngredient(ItemID.LightsBane)
 			.AddIngredient(ItemID.SunplateBlock, 15)
 			.AddIngredient(ModContent.ItemType<PaleMatter>(), 4)
-			.AddIngredient(ModContent.ItemType<Dimensium>(), 10)
-			.AddTile(ModContent.TileType<DimensionalForge>())
-			.Register();
+            .AddIngredient(ModContent.ItemType<Dimensium>(), 10)
+            .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.DarkMatterDriveCondition"), () => RememberAnalysis.AnalysedDarkMatterDrive && DimensionalForgeTileEntity.HasDarkMatterDrive())
+            .AddTile(ModContent.TileType<DimensionalForge>())
+            .Register();
 		}
 
         public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowmaskDrawData)

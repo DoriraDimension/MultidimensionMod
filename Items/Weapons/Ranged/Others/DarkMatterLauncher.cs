@@ -1,12 +1,14 @@
-﻿using MultidimensionMod.Projectiles.Ranged;
-using Terraria;
-using Microsoft.Xna.Framework;
-using Terraria.ID;
-using Terraria.GameContent.Creative;
-using Terraria.ModLoader;
-using Terraria.DataStructures;
+﻿using Microsoft.Xna.Framework;
 using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Projectiles.Ranged;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using MultidimensionMod.Tiles.Furniture.VoidMatter;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Weapons.Ranged.Others
 {
@@ -59,7 +61,9 @@ namespace MultidimensionMod.Items.Weapons.Ranged.Others
         {
             CreateRecipe()
                 .AddIngredient(ModContent.ItemType<PaleMatter>(), 5)
-                .AddTile(ModContent.TileType<EmptyKingsFabricatorPlaced>())
+                .AddIngredient(ModContent.ItemType<Dimensium>(), 3)
+            .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.DarkMatterDriveCondition"), () => RememberAnalysis.AnalysedDarkMatterDrive && DimensionalForgeTileEntity.HasDarkMatterDrive())
+            .AddTile(ModContent.TileType<DimensionalForge>())
                 .Register();
         }
     }

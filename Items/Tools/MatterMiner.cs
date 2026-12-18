@@ -1,9 +1,11 @@
 ﻿using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using MultidimensionMod.Tiles.Furniture.VoidMatter;
 using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Tools
 {
@@ -36,8 +38,10 @@ namespace MultidimensionMod.Items.Tools
 		{
 			CreateRecipe()
 			.AddIngredient(ModContent.ItemType<DarkMatterClump>(), 12)
-			.AddTile(ModContent.TileType<EmptyKingsFabricatorPlaced>())
-			.Register();
+            .AddIngredient(ModContent.ItemType<Dimensium>(), 5)
+            .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.DarkMatterDriveCondition"), () => RememberAnalysis.AnalysedDarkMatterDrive && DimensionalForgeTileEntity.HasDarkMatterDrive())
+            .AddTile(ModContent.TileType<DimensionalForge>())
+            .Register();
 		}
 	}
 }

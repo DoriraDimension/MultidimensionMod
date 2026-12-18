@@ -1,12 +1,13 @@
-﻿using MultidimensionMod.Projectiles.Summon.Whips;
-using MultidimensionMod.Tiles.Furniture.VoidMatter;
+﻿using MultidimensionMod.Buffs.Minions;
 using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Projectiles.Summon.Whips;
+using MultidimensionMod.Tiles.Furniture.Stations;
+using MultidimensionMod.Tiles.Furniture.VoidMatter;
 using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.GameContent.Creative;
+using Terraria.ID;
 using Terraria.Localization;
-using MultidimensionMod.Buffs.Minions;
+using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Weapons.Summon.Whips
 {
@@ -35,9 +36,11 @@ namespace MultidimensionMod.Items.Weapons.Summon.Whips
 		public override void AddRecipes()
 		{
 			CreateRecipe()
-				.AddIngredient(ModContent.ItemType<DarkMatterClump>(), 10)
-				.AddTile(ModContent.TileType<EmptyKingsFabricatorPlaced>())
-				.Register();
+		    .AddIngredient(ModContent.ItemType<DarkMatterClump>(), 10)
+            .AddIngredient(ModContent.ItemType<Dimensium>(), 5)
+            .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.DarkMatterDriveCondition"), () => RememberAnalysis.AnalysedDarkMatterDrive && DimensionalForgeTileEntity.HasDarkMatterDrive())
+            .AddTile(ModContent.TileType<DimensionalForge>())
+            .Register();
 		}
 
 		public override bool MeleePrefix()

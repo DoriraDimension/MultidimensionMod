@@ -1,11 +1,13 @@
-﻿using MultidimensionMod.Projectiles.Melee.Flails;
+﻿using MultidimensionMod.Items.Materials;
+using MultidimensionMod.Projectiles.Melee.Flails;
+using MultidimensionMod.Tiles;
+using MultidimensionMod.Tiles.Furniture.Stations;
 using MultidimensionMod.Tiles.Furniture.VoidMatter;
 using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.GameContent.Creative;
-using MultidimensionMod.Items.Materials;
-using MultidimensionMod.Tiles;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Weapons.Melee.Flails
 {
@@ -39,9 +41,11 @@ namespace MultidimensionMod.Items.Weapons.Melee.Flails
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<PaleMatter>(), 5)
-                .AddTile(ModContent.TileType<EmptyKingsFabricatorPlaced>())
-                .Register();
+            .AddIngredient(ModContent.ItemType<PaleMatter>(), 5)
+            .AddIngredient(ModContent.ItemType<Dimensium>(), 3)
+            .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.DarkMatterDriveCondition"), () => RememberAnalysis.AnalysedDarkMatterDrive && DimensionalForgeTileEntity.HasDarkMatterDrive())
+            .AddTile(ModContent.TileType<DimensionalForge>())
+            .Register();
         }
     }
 }

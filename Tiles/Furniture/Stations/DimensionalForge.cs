@@ -79,9 +79,14 @@ namespace MultidimensionMod.Tiles.Furniture.Stations
                 {
                     forge.IsEquippedWithMadnessDrive = false;
                 }
+                if (forge.IsEquippedWithDarkMatterDrive)
+                {
+                    forge.IsEquippedWithDarkMatterDrive = false;
+                }
                 forge.IsAnalysing = false;
                 forge.AnalyseTimer = 0;
                 forge.CurrentlyAnalysingMadnessDrive = false;
+                forge.CurrentlyAnalysingDarkMatterDrive = false;
             }
             ModContent.GetInstance<DimensionalForgeTileEntity>().Kill(i, j);
         }
@@ -92,10 +97,15 @@ namespace MultidimensionMod.Tiles.Furniture.Stations
             yield return new Item(ModContent.ItemType<DimensionalForgeItem>());
             if (TileEntity.ByPosition.TryGetValue(position, out TileEntity entity) && entity is DimensionalForgeTileEntity forge)
             {
-                if (forge.IsEquippedWithMadnessDrive)
+                if (forge.IsEquippedWithMadnessDrive || forge.CurrentlyAnalysingMadnessDrive)
                 {
                     yield return new Item(ModContent.ItemType<MadnessDrive>());
                     forge.IsEquippedWithMadnessDrive = false;
+                }
+                if (forge.IsEquippedWithDarkMatterDrive || forge.CurrentlyAnalysingDarkMatterDrive)
+                {
+                    yield return new Item(ModContent.ItemType<DarkMatterDrive>());
+                    forge.IsEquippedWithDarkMatterDrive = false;
                 }
             }
         }
@@ -130,6 +140,23 @@ namespace MultidimensionMod.Tiles.Furniture.Stations
                             return true;
                         }
                     }
+                    if (player.HeldItem.ModItem is DarkMatterDrive && !forge.IsEquippedWithDarkMatterDrive)
+                    {
+                        if (RememberAnalysis.AnalysedDarkMatterDrive)
+                        {
+                            player.HeldItem.stack--;
+                            forge.IsEquippedWithDarkMatterDrive = true;
+                            return true;
+                        }
+                        else
+                        {
+                            CombatText.NewText(player.getRect(), MDColors.AdminColor, Language.GetTextValue("Mods.MultidimensionMod.MiscText.Analysing"), true, false);
+                            player.HeldItem.stack--;
+                            forge.IsAnalysing = true;
+                            forge.CurrentlyAnalysingDarkMatterDrive = true;
+                            return true;
+                        }
+                    }
                 }
             }
             return false;
@@ -142,6 +169,7 @@ namespace MultidimensionMod.Tiles.Furniture.Stations
         public bool IsEquippedWithDarkMatterDrive;
         public bool IsAnalysing;
         public bool CurrentlyAnalysingMadnessDrive;
+        public bool CurrentlyAnalysingDarkMatterDrive;
         public int AnalyseTimer;
         private ActiveSound AnalysisSound;
         private SlotId AnalysisLoop;
@@ -151,8 +179,7 @@ namespace MultidimensionMod.Tiles.Furniture.Stations
         {
             Tile tile = Main.tile[x, y];
 
-            bool valid = tile.HasTile &&
-                         tile.TileType == ModContent.TileType<DimensionalForge>();
+            bool valid = tile.HasTile && tile.TileType == ModContent.TileType<DimensionalForge>();
 
             return valid;
         }
@@ -189,10 +216,56 @@ namespace MultidimensionMod.Tiles.Furniture.Stations
                     SoundEngine.PlaySound(CustomSounds.AnalysisDone, ForgePosition);
                     IsEquippedWithMadnessDrive = true;
                     RememberAnalysis.AnalysedMadnessDrive = true;
+                    CurrentlyAnalysingMadnessDrive = false;
+                }
+                else if (CurrentlyAnalysingDarkMatterDrive)
+                {
+                    CombatText.NewText(player.getRect(), MDColors.AdminColor, Language.GetTextValue("Mods.MultidimensionMod.MiscText.AnalysisDone"), true, false);
+                    SoundEngine.PlaySound(CustomSounds.AnalysisDone, ForgePosition);
+                    IsEquippedWithDarkMatterDrive = true;
+                    RememberAnalysis.AnalysedDarkMatterDrive = true;
+                    CurrentlyAnalysingDarkMatterDrive = false;
                 }
                 IsAnalysing = false;
                 AnalyseTimer = 0;
+
             }
+        }
+
+        public static bool HasMadnessDrive()
+        {
+            foreach (TileEntity entity in TileEntity.ByPosition.Values)
+            {
+                if (entity is DimensionalForgeTileEntity forge &&
+                    forge.IsEquippedWithMadnessDrive)
+                    return true;
+            }
+
+            return false;
+        }
+
+        public static bool HasDarkMatterDrive()
+        {
+            foreach (TileEntity entity in TileEntity.ByPosition.Values)
+            {
+                if (entity is DimensionalForgeTileEntity forge &&
+                    forge.IsEquippedWithDarkMatterDrive)
+                    return true;
+            }
+
+            return false;
+        }
+
+        public override void SaveData(TagCompound tag)
+        {
+            tag["MadnessDrive"] = IsEquippedWithMadnessDrive;
+            tag["DarkMatterDrive"] = IsEquippedWithDarkMatterDrive;
+        }
+
+        public override void LoadData(TagCompound tag)
+        {
+            IsEquippedWithMadnessDrive = tag.GetBool("MadnessDrive");
+            IsEquippedWithDarkMatterDrive = tag.GetBool("DarkMatterDrive");
         }
     }
 

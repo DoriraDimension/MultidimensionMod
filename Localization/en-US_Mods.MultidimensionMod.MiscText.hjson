@@ -11,6 +11,7 @@ ForestCatchFishTooltip: Caught in Forest
 HardmodeOn: Hardmode is now enabled
 HardmodeOff: Hardmode is no longer enabled
 MadnessDriveCondition: Must be equipped with an analysed Cerebro Drive
+DarkMatterDriveCondition: Must be equipped with an analysed Darklight Drive
 Analysing: Sample analysis started
 AnalysisDone: Analysis completed, new recipes unlocked.
 SoulSynchText: Soul Synchronization

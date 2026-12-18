@@ -57,7 +57,7 @@ namespace MultidimensionMod.Items.Weapons.Ranged.Flamethrowers
 			CreateRecipe()
 			.AddIngredient(ItemID.Blowpipe)
 			.AddIngredient(ModContent.ItemType<MadnessFragment>(), 8)
-			.AddIngredient(ModContent.ItemType<DarkMatterClump>(), 4)
+			.AddIngredient(ItemID.Bone, 20)
 			.AddTile(TileID.Anvils)
 			.Register();
 		}

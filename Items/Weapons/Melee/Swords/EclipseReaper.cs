@@ -70,14 +70,12 @@ namespace MultidimensionMod.Items.Weapons.Melee.Swords
 		{
 			CreateRecipe()
 			.AddIngredient(ItemID.DeathSickle)
-			.AddIngredient(ModContent.ItemType<DarkMatterClump>(), 16)
 			.AddIngredient(ModContent.ItemType<MadnessFragment>(), 10)
 			.AddIngredient(ItemID.Ectoplasm, 6)
 			.AddIngredient(ModContent.ItemType<Prismatine>(), 2)
 			.AddIngredient(ModContent.ItemType<Blight2>())
 			.AddIngredient(ModContent.ItemType<Dimensium2>(), 9)
-            .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && ModContent.GetInstance<DimensionalForgeTileEntity>().IsEquippedWithMadnessDrive)
-            .AddTile(ModContent.TileType<DimensionalForge>())
+            .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && DimensionalForgeTileEntity.HasMadnessDrive()).AddTile(ModContent.TileType<DimensionalForge>())
 			.Register();
 		}
 	}

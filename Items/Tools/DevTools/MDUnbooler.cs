@@ -44,6 +44,7 @@ namespace MultidimensionMod.Items.Tools.DevTools
             DownedSystem.metAdmin = false;
             DownedSystem.gottenShadeEye = false;
             RememberAnalysis.AnalysedMadnessDrive = false;
+            RememberAnalysis.AnalysedDarkMatterDrive = false;
 
             if (Main.netMode == NetmodeID.Server)
                 NetMessage.SendData(MessageID.WorldData);

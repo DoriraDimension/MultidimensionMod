@@ -45,7 +45,7 @@ namespace MultidimensionMod.Items.Weapons.Melee.Flails
 				.AddIngredient(ModContent.ItemType<MadnessFragment>(), 10)
 				.AddIngredient(ModContent.ItemType<Blight2>())
 				.AddIngredient(ModContent.ItemType<Dimensium>(), 6)
-                .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && ModContent.GetInstance<DimensionalForgeTileEntity>().IsEquippedWithMadnessDrive)
+                .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && DimensionalForgeTileEntity.HasMadnessDrive())
                 .AddTile(ModContent.TileType<DimensionalForge>())
 				.Register();
 
@@ -54,7 +54,7 @@ namespace MultidimensionMod.Items.Weapons.Melee.Flails
 	            .AddIngredient(ModContent.ItemType<MadnessFragment>(), 10)
 	            .AddIngredient(ModContent.ItemType<Blight2>())
 	            .AddIngredient(ModContent.ItemType<Dimensium>(), 6)
-                .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && ModContent.GetInstance<DimensionalForgeTileEntity>().IsEquippedWithMadnessDrive)
+                .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && DimensionalForgeTileEntity.HasMadnessDrive())
                 .AddTile(ModContent.TileType<DimensionalForge>())
 	            .Register();
 		}

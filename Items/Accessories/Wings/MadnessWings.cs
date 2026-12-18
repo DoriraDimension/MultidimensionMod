@@ -48,7 +48,7 @@ namespace MultidimensionMod.Items.Accessories.Wings
                 .AddIngredient(ItemID.SoulofFlight, 20)
                 .AddIngredient<Blight2>()
                 .AddIngredient(ModContent.ItemType<Dimensium>(), 10)
-                .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && ModContent.GetInstance<DimensionalForgeTileEntity>().IsEquippedWithMadnessDrive)
+                .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && DimensionalForgeTileEntity.HasMadnessDrive())
                 .AddTile<DimensionalForge>()
                 .Register();
         }

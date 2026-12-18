@@ -896,11 +896,11 @@ FishLegacy: {
 }
 
 EmptyKingsFabricator: {
-	DisplayName: Void Fabricator
+	DisplayName: Darklight Fabricator
 	Tooltip:
 		'''
-		Is used to craft Void Matter items.
-		All Darklings were once forged in such a fabricator by the Empty Emperor, an entity unseen to this day.
+		Is used to craft darklight furniture
+		A replica of a Darkling's birthplace drawn from the memories left behind in their residue matter
 		'''
 }
 
@@ -5173,5 +5173,14 @@ GodsWaters: {
 		This old artifact was once revered by many as holy water purified by the gods.
 		It was used in burial rituals many decades ago, before curses consumed the dungeon.
 		Maybe the belief holds true, since even in the clutches of great curses, the water never lost its purity.
+		'''
+}
+
+DarkMatterDrive: {
+	DisplayName: Darklight Drive
+	Tooltip:
+		'''
+		Drive for the Scelestech Forge
+		Unlocks more advanced darklight based crafting
 		'''
 }

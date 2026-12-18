@@ -54,7 +54,7 @@ namespace MultidimensionMod.Items.Placeables.Furniture
                 .AddIngredient(ModContent.ItemType<MadnessFragment>(), 20)
                 .AddIngredient(ModContent.ItemType<Blight2>())
                 .AddIngredient(ModContent.ItemType<Dimensium>(), 5)
-                .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && ModContent.GetInstance<DimensionalForgeTileEntity>().IsEquippedWithMadnessDrive)
+                .AddCondition(Language.GetOrRegister("Mods.MultidimensionMod.MiscText.MadnessDriveCondition"), () => RememberAnalysis.AnalysedMadnessDrive && DimensionalForgeTileEntity.HasMadnessDrive())
                 .AddTile(ModContent.TileType<DimensionalForge>())
                 .Register();
         }
