@@ -50,8 +50,7 @@
               "RelativeToolTip": "Common\\Players\\MDPlayer.cs",
               "ViewState": "AgIAAPYAAAAAAAAAAAD4vwUBAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T21:17:29.678Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T21:17:29.678Z"
             },
             {
               "$type": "Document",
@@ -76,8 +75,7 @@
               "RelativeToolTip": "Localization\\en-US_Mods.MultidimensionMod.Items.hjson",
               "ViewState": "AgIAALgEAAAAAAAAAAAlwM4EAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-08T20:09:20.627Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-08T20:09:20.627Z"
             },
             {
               "$type": "Document",
@@ -113,8 +111,7 @@
               "RelativeToolTip": "Localization\\en-US_Mods.MultidimensionMod.NPCs.hjson",
               "ViewState": "AgIAAHEBAAAAAAAAAAAlwIcBAADbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-17T02:41:07.794Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-17T02:41:07.794Z"
             },
             {
               "$type": "Document",
@@ -126,8 +123,7 @@
               "RelativeToolTip": "Localization\\en-US_Mods.MultidimensionMod.Bestiary.hjson",
               "ViewState": "AgIAADAAAAAAAAAAAAAlwE4AAACHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-18T00:06:14.138Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-18T00:06:14.138Z"
             }
           ]
         }

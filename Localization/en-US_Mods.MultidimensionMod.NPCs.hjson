@@ -11,6 +11,7 @@ StormFrontEel.DisplayName: Storm Front Eel
 
 TownDrake: {
 	DisplayName: Ice Drake Juvenile
+	Census.SpawnCondition: Feed an Ice Drake Juvenile enemy a Golden Delight
 	Dialogue1: Sniff Sniff
 	Dialogue2: Shi Shi Shia
 	Dialogue3: grrrrrr
@@ -90,6 +91,7 @@ RedMushling.DisplayName: Red Mushling
 
 MushroomHeir: {
 	DisplayName: Mushroom Heir
+	Census.SpawnCondition: Defeat Mushroom Monarch
 
 	TownNPCMood: {
 		Content: I feel pretty funky right now.
@@ -458,6 +460,9 @@ Dialogue: {
 AdminTpose.DisplayName: Admin Tpose
 
 Admin: {
+	DisplayName: Administrator
+	Census.SpawnCondition: Power a [i:MultidimensionMod/AdminBeacon] C-N48-V01 DTB with 10 [i:MultidimensionMod/Dimensium] Dimensium
+
 	TownNPCMood: {
 		Princess_LovesNPC: "{NPCName} is such a fascinating person, he always shows me those amazing magic devices he has. One was even able to conjur up plates of some of the most divine cookies on it."
 		LikeNPC_Princess: The small pink lady, yes {NPCName}. I feel weirdly at ease when I'm around her, so at ease in fact that I accidentily keep telling her things that nobody's supposed to know.
@@ -488,8 +493,6 @@ Admin: {
 		AdminResponse8: Well then... if you insist, I will believe this for now.
 		AdminResponse9: Okay?
 	}
-
-	DisplayName: Administrator
 }
 
 AdminArrival.DisplayName: Mysterious Person
@@ -499,6 +502,7 @@ GoldMushbugBaby.DisplayName: Gold Myceli Larva
 
 TownBug: {
 	DisplayName: Myceli Bug
+	Census.SpawnCondition: Use a [i:MultidimensionMod/TownBugLicense] Myceli Bug License. Purchased from the Mushroom Heir in hardmode.
 	Dialogue1: Chirp Chirp
 	Dialogue2: *Rustles elytra*
 	Dialogue3: Chirp
@@ -508,6 +512,7 @@ CapZombie.DisplayName: Cap Zombie
 
 Cultissima: {
 	DisplayName: Nerd
+	Census.SpawnCondition: ???
 
 	TownNPCMood: {
 		Content: Yes, I'm alright, thanks for asking.
