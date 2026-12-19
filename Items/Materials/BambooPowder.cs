@@ -11,7 +11,7 @@ namespace MultidimensionMod.Items.Materials
     {
         public override void SetStaticDefaults()
         {
-            Item.ResearchUnlockCount = 99;
+            Item.ResearchUnlockCount = 20;
         }
 
         public override void SetDefaults()

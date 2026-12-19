@@ -1,8 +1,9 @@
-﻿using MultidimensionMod.Tiles.Biomes.ShroomForest;
+﻿using MultidimensionMod.Tiles.Biomes;
+using MultidimensionMod.Tiles.Biomes.ShroomForest;
 using Terraria;
-using Terraria.ModLoader;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
-using MultidimensionMod.Tiles.Biomes;
+using Terraria.ModLoader;
 
 namespace MultidimensionMod.Items.Placeables.Biomes
 {
@@ -10,6 +11,7 @@ namespace MultidimensionMod.Items.Placeables.Biomes
     {
         public override void SetStaticDefaults()
         {
+            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 100;
         }
 
         public override void SetDefaults()

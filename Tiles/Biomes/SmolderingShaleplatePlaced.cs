@@ -26,7 +26,7 @@ namespace MultidimensionMod.Tiles.Biomes
             Main.tileMerge[ModContent.TileType<ShalestonePlaced>()][Type] = true;
             Main.tileMergeDirt[Type] = true;
             HitSound = SoundID.Tink;
-            DustType = DustID.Ash;
+            DustType = DustID.Torch;
             if (!Main.dedServ)
                 glowTexture = ModContent.Request<Texture2D>(Texture + "_Glow");
         }

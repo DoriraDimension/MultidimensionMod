@@ -1,4 +1,5 @@
 ﻿using MultidimensionMod.Tiles.Biomes;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -6,6 +7,11 @@ namespace MultidimensionMod.Items.Placeables.Biomes
 {
     public class SmolderingShaleplate : ModItem
     {
+        public override void SetStaticDefaults()
+        {
+            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 100;
+        }
+
         public override void SetDefaults()
         {
 
