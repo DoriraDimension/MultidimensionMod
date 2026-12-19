@@ -21,6 +21,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.Graphics.Light;
 using System.Text;
 using System.Linq;
+using MultidimensionMod.Tiles.Biomes;
 
 
 namespace MultidimensionMod
@@ -47,8 +48,9 @@ namespace MultidimensionMod
             musicMod = null;
             ModLoader.TryGetMod("ALMusic", out musicMod);
             DimensiumEuronen = CustomCurrencyManager.RegisterCurrency(new MDCurrency(ModContent.ItemType<Dimensium>(), 999L, "Dimensium"));
-			Terraria.IL_Main.DrawUnderworldBackgroudLayer += ILMainDrawUnderworldBackgroundLayer;
-            Terraria.IL_Player.UpdateBiomes += NoHeat;
+			IL_Main.DrawUnderworldBackgroudLayer += ILMainDrawUnderworldBackgroundLayer;
+            IL_Player.UpdateBiomes += NoHeat;
+            IL_NPC.SpawnNPC_CheckToSpawnRockGolem += ModifyRockGolemSpawnCheck;
             SkyManager.Instance["MadnessMoonSky"] = new MadnessMoonSky();
             //SkyManager.Instance["DragonHoardSky"] = new DragonHoardSky();
             //SkyManager.Instance["ShroudedMireSky"] = new ShroudedMireSky();
@@ -61,9 +63,10 @@ namespace MultidimensionMod
 		public override void Unload()
         {
             musicMod = null;
-            Terraria.IL_Main.DrawUnderworldBackgroudLayer -= ILMainDrawUnderworldBackgroundLayer;
-            Terraria.IL_Player.UpdateBiomes -= NoHeat;
-			ALLists.UnloadLists();
+            IL_Main.DrawUnderworldBackgroudLayer -= ILMainDrawUnderworldBackgroundLayer;
+            IL_Player.UpdateBiomes -= NoHeat;
+            IL_NPC.SpawnNPC_CheckToSpawnRockGolem -= ModifyRockGolemSpawnCheck;
+            ALLists.UnloadLists();
         }
 
         public int? GetMusicFromMusicMod(string songFilename) => MusicAvailable ? MusicLoader.GetMusicSlot(musicMod, "Sounds/Music/" + songFilename) : null;
@@ -297,7 +300,29 @@ namespace MultidimensionMod
         }
         #endregion
 
-        internal enum MessageType : byte
+        #region Allowing Rock Golem spawn on Shalestone
+        private void ModifyRockGolemSpawnCheck(ILContext il)
+        {
+            ILCursor cursor = new ILCursor(il);
+
+            int shaleType = ModContent.TileType<ShalestonePlaced>();
+            cursor.Emit(OpCodes.Ldarg_3);
+
+            cursor.EmitDelegate<Func<int, int>>(tileType =>
+            {
+                if (tileType == shaleType)
+                {
+                    return TileID.Stone;
+                }
+
+                return tileType;
+            });
+
+            cursor.Emit(OpCodes.Starg_S, (byte)3);
+        }
+		#endregion
+
+		internal enum MessageType : byte
         {
             TownPetUnlockOrExchange,
         }

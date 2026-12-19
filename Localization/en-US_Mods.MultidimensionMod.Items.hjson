@@ -5184,3 +5184,8 @@ DarkMatterDrive: {
 		Unlocks more advanced darklight based crafting
 		'''
 }
+
+Shalestone: {
+	DisplayName: Shalestone
+	Tooltip: ""
+}

@@ -17,6 +17,7 @@ using Terraria.GameContent.Generation;
 using Terraria.WorldBuilding;
 using Terraria.IO;
 using static tModPorter.ProgressUpdate;
+using MultidimensionMod.Tiles.Biomes;
 
 namespace MultidimensionMod.Common.Globals
 {
@@ -41,7 +42,7 @@ namespace MultidimensionMod.Common.Globals
                 int y = WorldGen.genRand.Next((int)Main.rockLayer, Main.maxTilesY);
 
                 Tile tile = Framing.GetTileSafely(x, y);
-                if (tile.HasTile && tile.TileType == TileID.Stone)
+                if (tile.HasTile && tile.TileType == TileID.Stone || tile.HasTile && tile.TileType == ModContent.TileType<ShalestonePlaced>())
                 {
                     WorldGen.TileRunner(x, y, WorldGen.genRand.Next(4, 8), WorldGen.genRand.Next(3, 7), ModContent.TileType<DimensiumPlaced>());
                 }
